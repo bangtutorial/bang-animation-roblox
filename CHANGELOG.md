@@ -1,0 +1,48 @@
+# Changelog
+
+## 1.4.0 — 2026-12-19
+
+**Real towns.** New `lib/buildings.js`: houses and shops with gable, hip, shed or flat roofs (shingles or clay tiles),
+trim, framed windows, doors, steps, porches, chimneys with animated smoke, awnings, signs and snow; street props
+(round, pine and bare trees, bushes, picket and rail fences, mailboxes, lamps, benches, bins, hydrants, cars,
+snowmen, flower pots) and `dress()` to scatter them without blocking paths or camera lines. New code textures:
+`siding`, `shingles`, `roofTiles`. New `street.js` catalogue (`?snow=1`). The `town.js` demo is rebuilt with it.
+Rules: the place comes from the story, houses get real roofs, and no street is empty. The preview player opens at
+a given second with `?t=`.
+
+## 1.3.1 — 2026-12-19
+
+**Music is the user's choice.** The skill no longer makes background music. The user brings a track (or none);
+the mixer takes `from`, `loop`, `fade_in` and `fade_out`, and the guide keeps the bed 10-14 dB under the narration.
+
+## 1.3.0 — 2026-12-19
+
+**Characters designed per story.** Hair is built from parts (fringe, top, back, sides, ties, volume, length) instead
+of fixed presets; face sheets take options (eye shape and size, brows, lashes, freckles, blush, glasses, moustache,
+wrinkles); extras get random hairdos and six face recipes. Rule: no two main characters share a look, and nothing is
+copied from the worked example.
+
+## 1.2.1 — 2026-12-19
+
+No badge on every hoodie and no plaid on every shirt (both are options now). Captions keep a 15% safe area on each
+side and wrap or shrink to fit. Player bar icons keep a fixed width between chapters.
+
+## 1.2.0 — 2026-12-19
+
+**The town-rule format.** Script structure for "In this town, ..." stories (nine beats, timing, original premise
+seeds, a worked example), shot rhythm and camera language, kid voice by pitch shift (`"pitch": 4`, same length),
+2-3 word caption chunks, a crowd module (`crowd.js`), rule posters and an end-card overlay drawn in code, whip pans,
+and the `town.js` demo. Render fix: frames are posted as ArrayBuffers and the render resumes after a crash.
+
+## 1.1.0 — 2026-12-19
+
+**Preview first, MP4 second.** HTML preview player (chapters on the seek bar, play/pause, volume, subtitles on/off,
+speed, quality, fullscreen, keyboard keys). `render.py`: headless Chrome or Edge on the GPU with a CPU fallback, GPU
+video encoders with a libx264 fallback, subtitles and soundtrack in one command. Preview captions match the burned-in
+size; default caption size 160.
+
+## 1.0.0 — 2026-12-19
+
+First release: blocky avatars, sets, lights and animation in three.js (ported from a Blender project), clothing,
+faces and set textures drawn in Canvas2D, cartoon sound effects synthesized in numpy, captions burned with ffmpeg.
+Worked example: "Max Phase Through", shot S01.

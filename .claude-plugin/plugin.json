@@ -1,0 +1,14 @@
+{
+  "name": "bang-animation-roblox",
+  "displayName": "Bang Animation Roblox",
+  "version": "1.4.0",
+  "description": "Narrated 3D kids' shorts with blocky avatar characters, built and rendered in three.js: synopsis, copy-ready voice-over script, an HTML preview player with chapters and subtitles, then a GPU (or CPU) MP4. Free and offline by default: clothes, faces, houses and sound effects are made in code.",
+  "author": {
+    "name": "Bang Tutorial",
+    "url": "https://youtube.com/bangtutorial"
+  },
+  "homepage": "https://github.com/bangtutorial/bang-animation-roblox",
+  "repository": "https://github.com/bangtutorial/bang-animation-roblox",
+  "license": "MIT",
+  "keywords": ["animation", "threejs", "kids", "shorts", "blocky-avatar", "procedural-textures", "video", "agent-skills"]
+}
