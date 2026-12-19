@@ -123,8 +123,10 @@ export function createSky(E, o = {}) {
 
   // ------------------------------------------------------------ palettes
   const C = (h) => new T.Color(h);
-  let P = null;
+  let P = null, lastT = null;
   function setTime(t) {
+    if (t === lastT) return;                                       // cheap to call every frame
+    lastT = t;
     P = typeof t === 'string' ? PALETTES[t] : { ...PALETTES.day, ...t };
     const top = C(P.top), hor = C(P.horizon), c = new T.Color();
     const p = domeGeo.attributes.position;

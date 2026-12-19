@@ -18,6 +18,7 @@ export function createAvatarKit(engine) {
   // blue emission x2.5", mixed with the normal surface by uPhase (0 = solid, 1 = see-through glowing).
   function ghostify(m, ch, opts = {}) {
     m.transparent = true;
+    m.userData.avatar = true;                                       // lib/cinematic.js gives these the toy-plastic finish
     ch.mats.push(m);
     m.onBeforeCompile = (sh) => {
       sh.uniforms.uPhase = ch.uPhase;

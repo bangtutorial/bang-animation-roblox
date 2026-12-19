@@ -1,11 +1,11 @@
 ---
 name: bang-animation-roblox
-description: "Make short narrated 3D kids' animation with BLOCKY AVATAR characters (Roblox-like look: 2x2x1-stud torso, block legs and arms, small rounded head with a sticker face and 8 swappable expressions, chunky hair) in toy-like 3D sets, built in three.js. Main story format: the town rule ('In this town, ...' / 'Di kota ini, ...': one strange rule, a fast montage of its consequences, an outsider narrator, trouble, a twist that flips the rule, a callback and a joke), told by a fast first-person narrator pitched up to a kid voice, one shot per clause with a moving camera, crowds of extras, whip pans and 2-3 word pop captions; a shorter superpower-day format too. Flow with the user: theme + length -> a short synopsis to approve -> a copy-ready voice-over script for their own TTS (ElevenLabs or any) -> they send the audio -> the skill builds the film -> an HTML PREVIEW PLAYER (live render, seek bar with chapters, play/pause, volume, subtitles on/off, speed, fullscreen) -> only after approval the MP4 render (headless browser on the GPU, CPU fallback; GPU video encoder, libx264 fallback). Free and offline by default: clothing, faces, wallpaper, tiles, wood, quilts, bricks, siding and roof tiles are DRAWN IN CODE (Canvas2D), houses with real roofs, street props and the sky (gradient, drifting clouds, stars, moon) are BUILT IN CODE, cartoon sound effects are SYNTHESIZED in numpy, captions are burned with ffmpeg. Image models, TTS or music through a connector (such as Higgsfield) are an optional upgrade, never a requirement. Covers the script formats (original premises only), word timings, shot planning on the narration, the cast lineup, sets, an EEVEE-matching light recipe, keyframe animation (poses, walks, expressions, phase glow, ripples, camera cuts), motion blur, soundtrack mixing to -14 LUFS and word-by-word pop captions. Use when the user asks for 'bang-animation-roblox', 'animasi roblox', a Roblox-style or blocky-avatar animation, 'kayak Max Phase Through', a kids' short with blocky characters, porting a Blender blocky animation to three.js, or code-made textures for blocky avatars. Not for 2D cut-out stickman (bang-animation-stickman), flat ink AI-video shorts (bang-animation-flatink), realistic 3D shorts (bang-3d-shorts) or motion graphics (bang-motion)."
+description: "Make short narrated 3D kids' animation with BLOCKY AVATAR characters (Roblox-like look: 2x2x1-stud torso, block legs and arms, small rounded head with a sticker face and 8 swappable expressions, chunky hair) in toy-like 3D sets, built in three.js. Main story format: the town rule ('In this town, ...' / 'Di kota ini, ...': one strange rule, a fast montage of its consequences, an outsider narrator, trouble, a twist that flips the rule, a callback and a joke), told by a fast first-person narrator pitched up to a kid voice, one shot per clause with a moving camera, crowds of extras, whip pans and 2-3 word pop captions; a shorter superpower-day format too. Flow with the user: theme + length -> a short synopsis to approve -> a copy-ready voice-over script for their own TTS (ElevenLabs or any) -> they send the audio -> the skill builds the film -> an HTML PREVIEW PLAYER (live render, seek bar with chapters, play/pause, volume, subtitles on/off, speed, fullscreen) -> only after approval the MP4 render (headless browser on the GPU, CPU fallback; GPU video encoder, libx264 fallback). Free and offline by default: clothing, faces, wallpaper, tiles, wood, quilts, bricks, siding and roof tiles are DRAWN IN CODE (Canvas2D), houses with real roofs, street props and the sky (gradient, drifting clouds, stars, moon) are BUILT IN CODE, a toy-realism layer adds depth of field, sky reflections, texture relief and toy-plastic avatars, cartoon sound effects are SYNTHESIZED in numpy, captions are burned with ffmpeg. Image models, TTS or music through a connector (such as Higgsfield) are an optional upgrade, never a requirement. Covers the script formats (original premises only), word timings, shot planning on the narration, the cast lineup, sets, an EEVEE-matching light recipe, keyframe animation (poses, walks, expressions, phase glow, ripples, camera cuts), motion blur, soundtrack mixing to -14 LUFS and word-by-word pop captions. Use when the user asks for 'bang-animation-roblox', 'animasi roblox', a Roblox-style or blocky-avatar animation, 'kayak Max Phase Through', a kids' short with blocky characters, porting a Blender blocky animation to three.js, or code-made textures for blocky avatars. Not for 2D cut-out stickman (bang-animation-stickman), flat ink AI-video shorts (bang-animation-flatink), realistic 3D shorts (bang-3d-shorts) or motion graphics (bang-motion)."
 license: MIT
 metadata:
   author: Bang Tutorial
   author_url: https://youtube.com/bangtutorial
-  version: "1.5.0"
+  version: "1.6.0"
   updated: "2026-12-19"
 ---
 
@@ -89,6 +89,11 @@ connector; never wait on a connector.
 10. **Sound you cannot hear**: say which sounds are synthesized and that nobody listened to them; with the earshot skill
     installed, check each sound against a description first (`references/sound.md`). The kid voice is a pitch shift of
     the user's narration (`"pitch": 4` in sound.json, same length). Master to -14 LUFS, -1.5 dBTP.
+11. **Toy-realism look by default**: every scene ends with `createCinematic(E, { sky })` just before `E.start()`:
+    depth of field focused on what the camera aims at (strong in close-ups, almost none in wide shots), reflections of
+    the sky, relief (normal maps) from the tiled code textures, glossier toy-plastic avatars, and haze outdoors. **No
+    bloom and no colour grading**: both were tried and rejected. `?look=flat` in the URL compares without the layer
+    (`references/sets-and-lighting.md`).
 
 ## Files
 
@@ -111,6 +116,8 @@ assets/starter/            copy this folder into the project as three/
   lib/buildings.js         houses and shops (gable / hip / shed / flat roofs, porches, chimneys, awnings, signs, snow) and
                            street props (trees, bushes, fences, mailboxes, lamps, cars, benches, snowmen) + dress() scatter
   lib/sky.js               sky dome with day / dusk / night / overcast palettes, drifting puffy clouds, stars, moon or sun
+  lib/cinematic.js         toy-realism layer: depth of field on the aim target, sky reflections, code-texture relief,
+                           toy-plastic avatars, outdoor haze (no bloom, no colour grading); ?look=flat turns it off
   lib/avatar.js            blocky avatar, hair built from parts (fringe, top, back, sides, ties), expressions, phase glow,
                            portrait camera
   lib/anim.js              tracks (Blender-like Bezier), actor (loc/rot/pose/walk/phase/expr), camera cuts + whip pans, ripples

@@ -6,6 +6,7 @@ import { createKit } from './lib/kit.js';
 import { createAvatarKit, S, EXPR } from './lib/avatar.js';
 import { actor, track, at, cameraCuts, createRipples } from './lib/anim.js';
 import * as CT from './lib/codetex.js';
+import { createCinematic } from './lib/cinematic.js';
 
 const E = createEngine({ width: 1080, height: 1920, fps: 30, lens: 36, sky: '#A9D6FF' });
 const { mat, box } = createKit(E);
@@ -162,6 +163,8 @@ function setFrame(f) {
   RIP.apply(f);
   cam(f);
 }
+// toy-realism layer (depth of field, sky reflections, relief, toy plastic, haze); ?look=flat turns it off
+createCinematic(E);
 E.start({
   first: 1, last: 123, label: 'S01', setFrame,
   extra: { portrait: (f, expr) => { setFrame(f); if (expr !== undefined) AV.setExpr(MAX, expr); AV.portrait(MAX); }, CT },

@@ -10,6 +10,7 @@ import { actor, cameraCuts } from './lib/anim.js';
 import { createCrowd, clearPath } from './lib/crowd.js';
 import { createBuildings } from './lib/buildings.js';
 import { createSky } from './lib/sky.js';
+import { createCinematic } from './lib/cinematic.js';
 import * as CT from './lib/codetex.js';
 
 const E = createEngine({ sky: '#9FD3FF' });
@@ -96,6 +97,8 @@ function setFrame(f) {
   crowd.apply(f);
   cam(f);
 }
+// toy-realism layer (depth of field, sky reflections, relief, toy plastic, haze); ?look=flat turns it off
+createCinematic(E, { sky });
 E.start({
   first: 1, last: 360, label: 'town demo', setFrame,
   chapters: [{ f: 1, title: 'The town (aerial)' }, { f: 76, title: 'The rule' }, { f: 136, title: 'Someone breaks it' },

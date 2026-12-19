@@ -89,6 +89,27 @@ sky.setTime(day ? 'day' : 'night');   // 'day' | 'dusk' | 'night' | 'overcast', 
   with `setTime`. Rooms seen through a window show the same sky.
 - Low cameras looking up and wide shots show the most sky: check one still per such shot for at least one cloud.
 
+## Toy-realism layer (`lib/cinematic.js`)
+
+Every scene uses it: the last line before `E.start()` is `createCinematic(E, { sky })` (indoor scenes without a sky:
+`createCinematic(E)`). It keeps the blocky toy style and makes it feel like a modern game or a CG film:
+
+| part | what it does | URL override (tests) |
+|---|---|---|
+| depth of field | focus = the distance to the camera's aim target, read every frame; blur grows in close-ups and fades out in wide shots, like a real lens | `?dof=0`, `?aperture=0.0004`, `?maxblur=0.01` |
+| sky reflections | an environment map built from the sky palette (a neutral warm-grey room indoors), so plastic, glass and cars pick up the sky | `?env=0.45` |
+| relief | normal maps computed from the tiled code textures (bricks, wood, siding, shingles, tiles, wallpaper); posters and faces stay flat | `?relief=1` |
+| toy plastic | avatar materials (tagged `userData.avatar` by `lib/avatar.js`) get a glossier finish | `?plastic=0.42` |
+| haze | distance fog in the horizon colour, outdoor scenes only, thinner by day | `?fog=0.005` |
+
+`?look=flat` turns the whole layer off, to compare. **No bloom and no colour grading**: both were tried on a film and
+rejected (bloom made windows and bright rooms glare, a grade changes the look of every scene). Keep the light recipe
+above as the base and let this layer add depth and material, not colour.
+
+- It follows `sky.setTime()`: day / night switches change the reflections and the haze colour too.
+- Call it after the set and the cast exist: relief and plastic are applied to the materials present at that moment.
+- Cost: one extra depth pass for the depth of field; the preview stays real-time on a GPU.
+
 ## Cut-away rooms (the Max house)
 
 A doll-house section: back wall and side walls, no front wall, floors stacked (bedroom z = 2.6, kitchen z = 0,

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.0 — 2026-12-19
+
+**Toy-realism look, on by default.** New `lib/cinematic.js`: depth of field focused on the camera's aim target (strong
+in close-ups, almost none in wide shots), reflections from an environment map built from the sky palette (a neutral
+room indoors), normal maps computed from the tiled code textures, glossier toy-plastic avatars (tagged by
+`lib/avatar.js`) and outdoor haze. No bloom and no colour grading. Every starter scene uses it; `?look=flat` compares
+without it. `sky.setTime()` now returns early when the palette does not change (cheap to call every frame).
+
 ## 1.5.0 — 2026-12-19
 
 **Skies that are never empty.** New `lib/sky.js`: a gradient dome (day, dusk, night, overcast), puffy cartoon clouds
