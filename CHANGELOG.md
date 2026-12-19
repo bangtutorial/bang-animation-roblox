@@ -2,7 +2,8 @@
 
 ## 1.4.1 — 2026-12-19
 
-New icon (`icon.png`). The README drops the "free & offline" badge and section.
+New icon (`icon.png`). The "free & offline" wording is gone from the README (badge and section),
+the plugin descriptions and the social preview image.
 
 ## 1.4.0 — 2026-12-19
 
