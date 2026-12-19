@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.1 — 2026-12-19
+
+**The caption font ships with the skill.** Bangers (SIL OFL 1.1) is in `lib/fonts/`: the preview player loads it with
+`@font-face` and `captions.py` points ffmpeg at the same file, so Chrome, Edge, Firefox and the MP4 show the same
+captions with nothing installed (Firefox could hide installed fonts from pages and fell back to Impact).
+The preview player shows a credit line under the chapters: bang-animation-roblox (GitHub) by Bang Tutorial (YouTube).
+
 ## 1.6.0 — 2026-12-19
 
 **Toy-realism look, on by default.** New `lib/cinematic.js`: depth of field focused on the camera's aim target (strong

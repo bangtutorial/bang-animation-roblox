@@ -5,7 +5,7 @@ license: MIT
 metadata:
   author: Bang Tutorial
   author_url: https://youtube.com/bangtutorial
-  version: "1.6.0"
+  version: "1.6.1"
   updated: "2026-12-19"
 ---
 
@@ -112,6 +112,7 @@ assets/starter/            copy this folder into the project as three/
                            (end cards), export, player/export modes
   lib/player.js / .css     player UI: chapters on the seek bar, volume, subtitles, speed, quality, keys, fullscreen
   lib/captions.js          caption events (same rules as scripts/captions.py)
+  lib/fonts/               Bangers caption font (SIL OFL 1.1, licence in fonts/license/), used by the player and ffmpeg
   lib/kit.js               set blocks, box-projected textures, materials, rounded boxes, tapered tubes, panels (posters)
   lib/buildings.js         houses and shops (gable / hip / shed / flat roofs, porches, chimneys, awnings, signs, snow) and
                            street props (trees, bushes, fences, mailboxes, lamps, cars, benches, snowmen) + dress() scatter
@@ -147,4 +148,4 @@ python <skill>/assets/scripts/render.py <project>/three  # after the OK: <projec
 ```
 
 Requirements: Chrome, Edge or Chromium; Python 3 with numpy; ffmpeg. Optional: `pip install openai-whisper` (word
-timings), the Bangers font (captions look), the earshot skill (sound checks).
+timings), the earshot skill (sound checks). The caption font (Bangers, SIL OFL) is included in `lib/fonts/`.

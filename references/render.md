@@ -88,8 +88,9 @@ rule. `chunk`: up to N words shown together (1 = one word at a time). Use 3 for 
 are coloured one by one inside it. One event per chunk, capitals, size 160 on the 1080x1920 frame (a long word fills about a quarter of the width; the
 older 220 felt too big), white with a black outline that scales with the size (9 px at 160) and a soft shadow,
 keywords yellow, pop 72% -> 112% ->
-100% over 140 ms. The script's spelling replaces the recogniser's when the word counts match. Bangers is free (Google
-Fonts, OFL); without it installed, the player and the burn-in fall back to a bold sans. Move `y` for shots where a face
+100% over 140 ms. The script's spelling replaces the recogniser's when the word counts match. Bangers ships with the
+project (`three/lib/fonts/`, SIL OFL 1.1, licence in `fonts/license/`): the player loads it with `@font-face` and
+ffmpeg burns the same file, so every browser (Chrome, Edge, Firefox) and the MP4 match with nothing installed. Move `y` for shots where a face
 sits at the caption height.
 
 ## Review before delivery

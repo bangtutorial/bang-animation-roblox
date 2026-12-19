@@ -6,7 +6,7 @@
 
 **An agent skill for narrated 3D kids' shorts with blocky avatar characters: written, built, previewed and rendered in three.js.**
 
-[![Version](https://img.shields.io/badge/version-1.6.0-2f6fd6?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.6.1-2f6fd6?style=flat-square)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-3fa34d?style=flat-square)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-1c2a4a?style=flat-square)](#install)
 [![three.js](https://img.shields.io/badge/three.js-r187-000000?style=flat-square)](https://threejs.org)
@@ -139,7 +139,6 @@ git clone https://github.com/bangtutorial/bang-animation-roblox
 | Preview | Python 3 (for `serve.py`) and Chrome, Edge or Chromium |
 | Mix sound and render the MP4 | Python 3 with numpy, ffmpeg |
 | Time shots to the narration | `pip install openai-whisper` (optional, recommended) |
-| Get the caption look | the free Bangers font (optional; without it a bold system font is used) |
 | Check sounds you cannot hear | the earshot skill (optional) |
 
 A GPU makes the render fast (about 0.1 s per frame); without one it runs on the CPU, much slower, and says so first.
@@ -179,4 +178,5 @@ failure it prevents. Bump `version` in `SKILL.md` and `.claude-plugin/`, and add
 ## License
 
 [MIT](LICENSE) © 2026 [Bang Tutorial](https://youtube.com/bangtutorial). three.js is included under its own MIT licence
-in `assets/starter/lib/three/LICENSE`.
+in `assets/starter/lib/three/LICENSE`. The Bangers caption font is included under the SIL Open Font License 1.1
+(`assets/starter/lib/fonts/license/OFL.txt`).

@@ -31,6 +31,7 @@ export async function mountPlayer(api, cfg) {
   // preview shows the captions at the size they will be burned in. Bangers: 1000 / (1401 + 356) = 0.569.
   const FONT_EM = { Bangers: 0.569, Impact: 0.82, 'Arial Black': 0.71 };
   const capFont = capCfg?.font || 'Bangers', capSize = capCfg?.size ?? 160;
+  document.fonts?.load(`100px "${capFont}"`);                     // fetch the bundled font now, not at the first caption
   const capOutline = Math.round((capSize * 13) / 220), capShadow = Math.round((capSize * 6) / 220);   // same as captions.py
   cap.style.fontFamily = `"${capFont}", Impact, "Arial Black", sans-serif`;
   cap.style.fontSize = `calc(var(--u) * ${(capSize * (FONT_EM[capFont] ?? 0.6)).toFixed(1)})`;

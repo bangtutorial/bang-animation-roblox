@@ -14,7 +14,7 @@ chunk     up to N words per caption (1 = one word at a time; 3 for fast narratio
 safe      margin on each side, as a fraction of the width (default 0.15: text stays in the middle 70%); a wider caption
           is split into two balanced lines, and shrunk only if one line is still too wide
 y         caption centre in pixels from the top of the 1080x1920 frame (1240 = above the Shorts UI, below most faces)
-font      Bangers (free, Google Fonts, OFL) is the look; without it installed the system falls back to a bold sans
+font      Bangers (SIL OFL 1.1) ships with the skill in starter/lib/fonts; nothing to install
 """
 import argparse
 import json
@@ -153,10 +153,15 @@ def write_ass(ev, path, font='Bangers', size=SIZE, safe=SAFE):
     return path
 
 
-def subtitles_filter(ass_name):
-    """ffmpeg filter for an .ass file in the working directory (relative name: no drive-letter escaping)"""
-    fonts = 'C\\:/Windows/Fonts' if os.name == 'nt' else ('/Library/Fonts' if sys.platform == 'darwin' else '/usr/share/fonts')
-    return "subtitles=%s:fontsdir='%s'" % (ass_name, fonts)
+# the caption font ships with the skill (Bangers, SIL OFL 1.1): starter/lib/fonts, copied into every project as three/lib/fonts
+FONTS_DIR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'starter', 'lib', 'fonts'))
+
+
+def subtitles_filter(ass_name, fonts_dir=None):
+    """ffmpeg filter for an .ass file in the working directory (relative name: no drive-letter escaping).
+    libass looks in fonts_dir first (the bundled Bangers), then in the system fonts."""
+    d = (fonts_dir or FONTS_DIR).replace('\\', '/').replace(':', '\\:').replace("'", "\\'")
+    return "subtitles=%s:fontsdir='%s'" % (ass_name, d)
 
 
 def main():
