@@ -1,16 +1,15 @@
 <div align="center">
 
-<img src="icon.svg" width="120" alt="Bang Animation Roblox icon">
+<img src="icon.png" width="128" alt="Bang Animation Roblox icon">
 
 # Bang Animation Roblox
 
 **An agent skill for narrated 3D kids' shorts with blocky avatar characters: written, built, previewed and rendered in three.js.**
 
-[![Version](https://img.shields.io/badge/version-1.4.0-2f6fd6?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.4.1-2f6fd6?style=flat-square)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-3fa34d?style=flat-square)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-1c2a4a?style=flat-square)](#install)
 [![three.js](https://img.shields.io/badge/three.js-r187-000000?style=flat-square)](https://threejs.org)
-[![Free and offline](https://img.shields.io/badge/default-free%20%26%20offline-f6c744?style=flat-square)](#free-by-default)
 
 Vertical 9:16 Shorts, 30-90 seconds. You send a theme, approve a synopsis, record the voice-over, and get an HTML
 preview you can scrub before a single MP4 frame is rendered.
@@ -95,19 +94,6 @@ and jumping, a close-up, the end card.
 <img src="docs/example-max.jpg" alt="Shot S01 of the worked example" width="100%">
 
 "Max Phase Through", shot S01: a boy wakes up, phases through his bed and falls into the kitchen.
-
-## Free by default
-
-| Part | Default (free, offline) | Optional upgrade |
-|---|---|---|
-| Narration | your TTS export or your own recording | TTS through a connector, if you ask |
-| Clothes, faces, walls, roofs | drawn in code (Canvas2D) | image-model textures in the same slots |
-| Houses and props | built in code (`lib/buildings.js`) | |
-| Sound effects | synthesized in numpy | recordings you license |
-| Music | none, or a track you bring | music through a connector |
-| Preview and render | three.js in the browser, ffmpeg | |
-
-No image model, TTS, music service or API key is required.
 
 ## Quick start
 

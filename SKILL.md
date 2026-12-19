@@ -5,7 +5,7 @@ license: MIT
 metadata:
   author: Bang Tutorial
   author_url: https://youtube.com/bangtutorial
-  version: "1.4.0"
+  version: "1.4.1"
   updated: "2026-12-19"
 ---
 

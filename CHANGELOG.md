@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1 — 2026-12-19
+
+New icon (`icon.png`). The README drops the "free & offline" badge and section.
+
 ## 1.4.0 — 2026-12-19
 
 **Real towns.** New `lib/buildings.js`: houses and shops with gable, hip, shed or flat roofs (shingles or clay tiles),
