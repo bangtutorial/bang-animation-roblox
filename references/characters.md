@@ -83,6 +83,59 @@ Expressions (`EXPR`): 0 smile, 1 surprised, 2 smirk, 3 sad, 4 sleep, 5 laugh, 6 
 
 Skin tones that read well under the default light: `#F2C9A5`, `#E8B48C`, `#E0A982`, `#C98E64`, `#9C6B4A`, `#6E4A33`.
 
+## Creatures and objects: not blocky (`lib/creature.js`)
+
+Only the people of the town are blocky avatars. Monsters, giants, animals, aliens and props are designed freely for
+the story: rounded, organic and proportional, cute or menacing as the story needs. Never build them by scaling up an
+avatar, and never copy one film's creature into the next.
+
+What works on screen for this genre (patterns, not anyone's designs):
+- **Scale contrast.** A giant reads through something the town knows next to it: a clock tower in front of its face,
+  a car in its palm, a person on its fingertip. Keep a town landmark in frame in the reveal.
+- **The eyes carry it.** Reveals are extreme close-ups of the eye(s) and the teeth, from a low angle, then a pull-back
+  to the whole creature. Big irises; slit pupils, several eyes or a glow make it menacing; round pupils, highlights
+  and brows make it friendly.
+- **Silhouette first.** Horns, a fur crest, spikes, a tail, ears or tusks make the shape readable in a wide shot.
+- **Objects can be creatures too.** A house, a desk or a bus becomes a monster by giving it a big eye and a row of teeth
+  (build the object, then add creature parts from the kit as its face).
+- **Pets and sidekicks** are small and round with oversized cartoon eyes, never boxes.
+- Props (cars, buses, furniture, food) have their real shapes, rounded and toy-like; only the people are made of blocks.
+
+**Not the avatar format.** Avatars have a sticker face on a box; creatures are sculpted. `lib/creature.js` builds a
+skull with a muzzle and a nose, eyes set into the skull (iris and pupil are caps on the eyeball, so the lids cover
+them), furry upper and lower lids and brow ridges, cheeks, and a hinged lower jaw that opens onto a mouth cavity with a
+tongue and teeth. Fur is real geometry: shells grown out along the surface (strands and a fuzzy silhouette), not a
+texture on a bald ball. Expressions move those parts (jaw, cheeks, lids, brows, pupils); nothing is painted on.
+
+```js
+import { createCreature } from './lib/creature.js';
+const mon = createCreature(E, { at: [0, 58, -12], scale: 26, color: '#8E6BE8', belly: '#C9B6F5', muzzle: '#D8C8F8',
+  eyes: { count: 2, size: 1.2, iris: '#F5B83A', pupil: 'round', glow: 0 }, mouth: { teeth: 'fangs' },
+  horns: { count: 2, length: 0.34 }, ears: 'pointy', tuft: { count: 5 }, hands: 'round',
+  fur: { length: 0.06, density: 70, layers: 16 } });
+mon.pose({ lean: 0.5, look: 0.35, armR: [-2.0, 0, 0.3], eyes: [0, -0.4], blink: 0 });   // every frame
+mon.setExpr('laugh');
+const face = mon.face(), palm = mon.palm('R'), eye = mon.eye(0);   // set coordinates, for cameras and props
+```
+
+| option | values | use |
+|---|---|---|
+| `body`, `head`, `snout` | body `{ w, d, h }` radii; head `{ r, wide, z }`; snout length factor | stocky, tall, long-faced |
+| `color`, `belly`, `muzzle` | fur colours | |
+| `fur` | `{ length, density, layers }` or `false` (smooth skin: reptiles, aliens, slime) | plush, shaggy, bare |
+| `eyes` | `{ count: 1-3, size, gap, height, iris, sclera, pupil: 'round' \| 'slit', glow: 0..1 }` | friendly vs scary |
+| `mouth` | `{ teeth: 'none' \| 'small' \| 'fangs' \| 'jagged' }`, `mouthColor`, `noseColor` | |
+| `horns`, `ears`, `tuft`, `spikes`, `tail` | horns `{ count, length, curve, color }` or `false`; ears `'pointy' \| 'round' \| 'floppy' \| false` | silhouette |
+| `arms`, `hands` | `{ length, thick }`, `'round' \| 'claws'` | |
+| `scale`, `heading`, `shadows` | | |
+
+Expressions: `smile`, `laugh`, `surprised`, `sad`, `mischief`, `curious`, `angry`, `sleep`. Check a new creature in a
+still before the film (the whole body and a close-up of the face, a few expressions). Fur shells cost draw calls:
+16 layers is plenty; small parts get fewer automatically.
+
+For a creature that is very different (a snake, a bird, a dragon, a mimic), write its own small builder in the scene
+with the same idea: rounded primitives, a face that carries the emotion, a clear silhouette.
+
 ## Extras (`lib/crowd.js`)
 
 A town needs people. `createCrowd(E, AV, { count, area: [x0, y0, x1, y1], seed, faceToward?, avoid })` places 15-30

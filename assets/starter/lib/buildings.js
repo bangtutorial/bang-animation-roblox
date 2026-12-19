@@ -352,17 +352,48 @@ export function createBuildings(E) {
     blk(g, [0.42, 0.1, 0.1], [0, 0, 0.36], m, 0.02);
     return finish(g);
   }
+  // a rounded toy car: a smooth side profile extruded across, with bevelled edges, sloped glass, bumpers, lamps, hubcaps
+  function carShape() {
+    const sh = new T.Shape();                                         // side profile: x = length (front at +x), y = height
+    sh.moveTo(-1.08, 0.2);
+    sh.lineTo(1.02, 0.2);
+    sh.quadraticCurveTo(1.16, 0.2, 1.16, 0.36);
+    sh.lineTo(1.14, 0.56);
+    sh.quadraticCurveTo(1.1, 0.68, 0.88, 0.7);
+    sh.lineTo(0.52, 0.72);
+    sh.quadraticCurveTo(0.34, 1.06, 0.12, 1.16);
+    sh.quadraticCurveTo(-0.2, 1.24, -0.52, 1.16);
+    sh.quadraticCurveTo(-0.84, 1.06, -0.96, 0.74);
+    sh.quadraticCurveTo(-1.14, 0.7, -1.16, 0.52);
+    sh.lineTo(-1.16, 0.34);
+    sh.quadraticCurveTo(-1.16, 0.2, -1.08, 0.2);
+    return sh;
+  }
   function car({ at = [0, 0, 0], rot = 0, color = '#3F7FD8', snow = false } = {}) {
-    const g = group(at, rot, 'car'), m = plain(color, 0.35), dark = plain('#1E2228', 0.6);
-    blk(g, [2.2, 1.0, 0.5], [0, 0, 0.5], m, 0.08);
-    blk(g, [1.3, 0.92, 0.45], [-0.1, 0, 0.97], m, 0.08);
-    for (const sy of [-1, 1]) blk(g, [1.1, 0.04, 0.32], [-0.1, sy * 0.47, 0.98], glass, 0.01);
-    blk(g, [0.04, 0.8, 0.32], [0.56, 0, 0.98], glass, 0.01);
-    for (const sx of [-0.7, 0.7]) for (const sy of [-0.5, 0.5]) {
-      const wl = new T.Mesh(new T.CylinderGeometry(0.22, 0.22, 0.16, 14), dark); wl.position.set(sx, sy, 0.24); g.add(wl);
+    const g = group(at, rot, 'car'), m = plain(color, 0.3), dark = plain('#1E2228', 0.6), chrome = plain('#D9DEE5', 0.25), W = 0.98;
+    const glassD = cache.glassD || (cache.glassD = Object.assign(glass.clone(), { side: T.DoubleSide }));
+    const body = new T.ExtrudeGeometry(carShape(), { depth: W - 0.16, bevelEnabled: true, bevelSize: 0.08, bevelThickness: 0.08, bevelSegments: 5, curveSegments: 16 });
+    body.rotateX(PI / 2).translate(0, (W - 0.16) / 2, 0);              // extrude across the car (y), profile up (z)
+    const b = new T.Mesh(body, m); b.castShadow = b.receiveShadow = true; g.add(b);
+    // glass: two side windows each side, a sloped windscreen and rear window
+    const pane = (pts) => { const shp = new T.Shape(); pts.forEach(([x, z], k) => (k ? shp.lineTo(x, z) : shp.moveTo(x, z))); return new T.ShapeGeometry(shp, 8); };
+    for (const sy of [-1, 1]) for (const pts of [[[0.36, 0.76], [0.2, 1.06], [0.0, 1.12], [-0.06, 0.76]], [[-0.14, 0.76], [-0.14, 1.13], [-0.5, 1.1], [-0.82, 0.78]]]) {
+      const w = new T.Mesh(pane(pts).rotateX(PI / 2), glassD); w.position.y = sy * (W / 2 + 0.006); g.add(w);
     }
-    for (const sy of [-0.32, 0.32]) blk(g, [0.04, 0.2, 0.12], [1.11, sy, 0.58], M('headl', { color: '#FFF6D8', emit: 0.8 }), 0.01);
-    if (snow) blk(g, [1.2, 0.85, 0.08], [-0.1, 0, 1.23], snowM, 0.04);
+    const slope = (x0, z0, x1, z1, wdt) => { const L = Math.hypot(x1 - x0, z1 - z0); const pl = new T.Mesh(new T.PlaneGeometry(L, wdt), glassD);
+      pl.position.set((x0 + x1) / 2, 0, (z0 + z1) / 2); pl.rotation.set(0, -Math.atan2(z1 - z0, x1 - x0), 0); g.add(pl); return pl; };
+    slope(0.55, 0.78, 0.2, 1.12, W - 0.12).position.x += 0.04;
+    slope(-0.62, 1.12, -0.95, 0.8, W - 0.14).position.x -= 0.03;
+    for (const sx of [-0.68, 0.7]) for (const sy of [-1, 1]) {           // wheels with hubcaps
+      const wl = new T.Mesh(new T.CylinderGeometry(0.25, 0.25, 0.2, 20), dark); wl.position.set(sx, sy * 0.44, 0.25); wl.castShadow = true; g.add(wl);
+      const hc = new T.Mesh(new T.CylinderGeometry(0.12, 0.12, 0.04, 16), chrome); hc.position.set(sx, sy * 0.55, 0.25); g.add(hc);
+    }
+    for (const sx of [1.2, -1.2]) blk(g, [0.12, W + 0.04, 0.14], [sx, 0, 0.3], chrome, 0.05);      // bumpers
+    for (const sy of [-0.3, 0.3]) {
+      const hl = new T.Mesh(new T.SphereGeometry(0.09, 14, 10), M('headl', { color: '#FFF6D8', emit: 0.9 })); hl.scale.set(0.5, 1, 0.8); hl.position.set(1.17, sy, 0.5); g.add(hl);
+      const tl = new T.Mesh(new T.SphereGeometry(0.07, 12, 8), M('taill', { color: '#E8403A', emit: 0.6 })); tl.scale.set(0.5, 1.2, 0.8); tl.position.set(-1.17, sy, 0.52); g.add(tl);
+    }
+    if (snow) { const sn = blk(g, [0.7, 0.8, 0.08], [-0.2, 0, 1.24], snowM, 0.04); }
     return finish(g);
   }
   function snowman({ at = [0, 0, 0], rot = 0, scarf = '#D7263D' } = {}) {

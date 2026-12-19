@@ -5,7 +5,7 @@ license: MIT
 metadata:
   author: Bang Tutorial
   author_url: https://youtube.com/bangtutorial
-  version: "1.6.1"
+  version: "1.7.0"
   updated: "2026-12-19"
 ---
 
@@ -67,7 +67,9 @@ connector; never wait on a connector.
    come from `scale` (kids 0.9-0.95, adults 1.1-1.2), never from changing part sizes per character. Everything else is
    **designed per character from the story**: hairdo (built from parts), face recipe, colours, patch, accessories.
    No two main characters share a hairdo or face, and nothing is copied from the worked example (Max's messy hair,
-   orange hoodie, bolt patch). See `references/characters.md`. **Sets the same**: the place comes from the story,
+   orange hoodie, bolt patch). See `references/characters.md`. **Only the townspeople are blocky avatars**: monsters,
+   giants, animals, aliens and props are designed freely from the story (round, organic, proportional; cute or scary),
+   with `lib/creature.js` as a kit of parts, never a fixed look and never a scaled-up avatar. **Sets the same**: the place comes from the story,
    houses get real roofs (no flat-lid box houses), and no street is empty: props in front, buildings in the middle,
    trees or a skyline behind, something moving, and never a flat sky: clouds by day, clouds, stars and a moon at night
    (`lib/sky.js`, `references/sets-and-lighting.md`).
@@ -119,6 +121,9 @@ assets/starter/            copy this folder into the project as three/
   lib/sky.js               sky dome with day / dusk / night / overcast palettes, drifting puffy clouds, stars, moon or sun
   lib/cinematic.js         toy-realism layer: depth of field on the aim target, sky reflections, code-texture relief,
                            toy-plastic avatars, outdoor haze (no bloom, no colour grading); ?look=flat turns it off
+  lib/creature.js          sculpted non-human characters from parts: skull, muzzle, nose, hinged jaw (cavity, tongue,
+                           teeth/fangs), cheeks, 1-3 eyes in sockets (round/slit, glow) with lids and brow ridges, horns,
+                           ears, crest, spikes, tail, claws; real fur (shells) or smooth skin; 8 expressions; face/palm points
   lib/avatar.js            blocky avatar, hair built from parts (fringe, top, back, sides, ties), expressions, phase glow,
                            portrait camera
   lib/anim.js              tracks (Blender-like Bezier), actor (loc/rot/pose/walk/phase/expr), camera cuts + whip pans, ripples

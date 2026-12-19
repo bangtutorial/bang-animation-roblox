@@ -125,8 +125,8 @@ at once, which makes falls between floors readable in one shot.
 | ceiling panels | one RectAreaLight per room, 3.6 x 2.2 m just under the ceiling, 6.5 (basement x0.6, warmer) |
 | front fill | 6 x 6 m panel 4 m in front, 1.4, cool white |
 | floor bounce | one panel per room on the floor facing up, 4.6 x 2.6 m, 1.0, tinted like the room (stands in for GI on ceilings) |
-| tone map | AgX, exposure 0.68 |
-| grade | saturation 1.25, contrast 1.06 after tone mapping |
+| tone map | AgX, exposure 0.8 |
+| grade | saturation 1.45, contrast 1.12 after tone mapping (AgX desaturates; the older 1.25 / 1.06 with exposure 0.68 read dull and grey) |
 | AO | GTAO radius 0.35 m, 16 samples, full blend |
 
 Tuning: every value can be overridden in the URL (`?exp=0.6&sat=1.3&ceil=5&bounce=1.5&ao=0.8`) for quick variants;

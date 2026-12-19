@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.7.0 — 2026-12-19
+
+**Creatures are not blocks.** New `lib/creature.js` sculpts monsters, giants, animals and other non-human characters
+from parts: a skull with a muzzle and a nose, a hinged lower jaw that opens onto a mouth cavity (tongue, small teeth,
+fangs or a jagged row), cheeks, 1-3 eyes set into the skull (iris and pupil as caps on the eyeball, round or slit,
+optional glow) with furry lids and brow ridges, horns, ears, a crest, spikes, a tail, round or clawed hands. Fur is
+real geometry (shells grown along the surface) or smooth skin. 8 expressions move the parts; face, palm and eye
+points help the cameras. The rule is in SKILL.md and
+`references/characters.md`: only the townspeople are blocky avatars, everything else is designed per story.
+The street car is now a rounded toy (smooth profile, bevelled body, sloped glass, bumpers, lamps, hubcaps).
+Brighter default look: AgX exposure 0.8, saturation 1.45, contrast 1.12 (the older values read dull and grey).
+
 ## 1.6.1 — 2026-12-19
 
 **The caption font ships with the skill.** Bangers (SIL OFL 1.1) is in `lib/fonts/`: the preview player loads it with

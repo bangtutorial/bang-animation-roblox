@@ -132,7 +132,7 @@ export function createSky(E, o = {}) {
     const p = domeGeo.attributes.position;
     for (let k = 0; k < p.count; k++) {
       const e = Math.max(0, p.getZ(k) / DOME);                     // 0 at the horizon, 1 straight up
-      c.copy(hor).lerp(top, Math.pow(e, 0.55)).toArray(domeCol, k * 3);
+      c.copy(hor).lerp(top, Math.pow(e, 0.55)).multiplyScalar(P.gain ?? 1).toArray(domeCol, k * 3);   // gain > 1: brighter than #FFF before tone mapping
     }
     domeGeo.attributes.color.needsUpdate = true;
     const cTop = C(P.cloudTop), cBot = C(P.cloudBottom), L = new T.Vector3(0.35, -0.45, 0.82).normalize();
@@ -140,7 +140,7 @@ export function createSky(E, o = {}) {
       const g = cl.mesh.geometry, pp = g.attributes.position, nn = g.attributes.normal, col = g.attributes.color, h = g.userData.h;
       for (let k = 0; k < pp.count; k++) {
         const up = Math.min(1, pp.getZ(k) / h), lit = Math.max(0, nn.getX(k) * L.x + nn.getY(k) * L.y + nn.getZ(k) * L.z);
-        c.copy(cBot).lerp(cTop, Math.min(1, 0.15 + 0.6 * Math.pow(up, 0.8) + 0.35 * lit)).toArray(col.array, k * 3);
+        c.copy(cBot).lerp(cTop, Math.min(1, 0.15 + 0.6 * Math.pow(up, 0.8) + 0.35 * lit)).multiplyScalar(P.cloudGain ?? 1).toArray(col.array, k * 3);
       }
       col.needsUpdate = true;
     }

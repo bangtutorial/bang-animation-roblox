@@ -51,7 +51,7 @@ export function createCinematic(E, o = {}) {
   function envFor(P) {
     if (envCache.has(P)) return envCache.get(P);
     const s = new T.Scene(), g = new T.SphereGeometry(10, 48, 24), col = [], c = new T.Color();
-    const top = new T.Color(P.top), hor = new T.Color(P.horizon), ground = new T.Color(P.horizon).multiplyScalar(0.35);
+    const top = new T.Color(P.envTop ?? P.top), hor = new T.Color(P.envHorizon ?? P.horizon), ground = hor.clone().multiplyScalar(0.35);
     const p = g.attributes.position;
     for (let k = 0; k < p.count; k++) {
       const y = p.getY(k) / 10;                                      // three's y is up here
@@ -75,8 +75,8 @@ export function createCinematic(E, o = {}) {
     lastP = P;
     if (V.env > 0) { scene.environment = envFor(P); scene.environmentIntensity = V.env; }
     if (V.fog > 0 && outdoor) {
-      if (!scene.fog) scene.fog = new T.FogExp2(new T.Color(P.horizon), V.fog);
-      scene.fog.color.set(P.horizon); scene.fog.density = V.fog * hazeFor(P);
+      if (!scene.fog) scene.fog = new T.FogExp2(new T.Color(P.envHorizon ?? P.horizon), V.fog);
+      scene.fog.color.set(P.envHorizon ?? P.horizon); scene.fog.density = V.fog * hazeFor(P);
     }
   }
   if (o.sky) {                                                       // follow the sky's day / night switches

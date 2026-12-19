@@ -6,7 +6,7 @@
 
 **An agent skill for narrated 3D kids' shorts with blocky avatar characters: written, built, previewed and rendered in three.js.**
 
-[![Version](https://img.shields.io/badge/version-1.6.1-2f6fd6?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.7.0-2f6fd6?style=flat-square)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-3fa34d?style=flat-square)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-1c2a4a?style=flat-square)](#install)
 [![three.js](https://img.shields.io/badge/three.js-r187-000000?style=flat-square)](https://threejs.org)
@@ -36,7 +36,10 @@ the story at hand, never copied from the example.
 - **Two story formats** with original examples: *the town rule* ("In this town, everything you lose walks home by
   itself...": the rule, a montage of its consequences, trouble, a twist, a callback and a joke) and *the superpower
   day*. Synopsis first, then a copy-ready voice-over script for any TTS.
-- **Blocky avatars** with fixed proportions and everything else designed per character: hair built from parts (fringe,
+- **Creatures that are not blocks**: monsters, animals and other non-human characters sculpted from parts (a muzzle, a
+  hinged jaw with teeth or fangs, eyes in sockets with lids and brow ridges, horns, spikes, tail, claws) with real
+  fur, designed per story, cute or scary. Props such as cars and buses are rounded toys too.
+- **Blocky avatars** for the townspeople, with fixed proportions and everything else designed per character: hair built from parts (fringe,
   top, back, sides, ponytails, curls, buns), faces with options (eye shape, brows, lashes, freckles, glasses,
   moustache, wrinkles), 8 swappable expressions, outfits drawn in code.
 - **Towns that feel lived in**: houses with gable, hip, shed or flat roofs, porches, chimneys with smoke, shops with
@@ -159,7 +162,7 @@ assets/starter/                the three.js project to copy into a film folder
   scene.js                     worked example, shot S01
   town.js · street.js          town-rule demo · buildings catalogue
   lineup.js                    cast check
-  lib/                         engine, kit, buildings, sky, cinematic, avatar, crowd, anim, codetex, captions, player, three.js r187
+  lib/                         engine, kit, buildings, sky, cinematic, creature, avatar, crowd, anim, codetex, captions, player, three.js r187
 assets/scripts/                word timings, SFX synth, soundtrack mixer, render, encoders, captions
 docs/                          README images
 ```

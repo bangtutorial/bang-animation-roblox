@@ -26,9 +26,9 @@ export function createEngine(o = {}) {
   const W = o.width ?? 1080, H = o.height ?? 1920, FPS = o.fps ?? 30;
   // Look values. Every one can be overridden from the URL for experiments (?exp=0.6&sat=1.3).
   const L = {
-    exp: num('exp', o.exposure ?? 0.68),   // AgX exposure
-    sat: num('sat', o.saturation ?? 1.25), // "punchy" grade after tone mapping
-    con: num('con', o.contrast ?? 1.06),
+    exp: num('exp', o.exposure ?? 0.8),    // AgX exposure (0.68 read dull and dark in tests)
+    sat: num('sat', o.saturation ?? 1.45), // after tone mapping: AgX desaturates, this brings the toy colours back
+    con: num('con', o.contrast ?? 1.12),
     ao: num('ao', o.ao ?? 1.0),            // ambient occlusion blend
     aor: num('aor', o.aoRadius ?? 0.35),   // ambient occlusion radius (m)
     glow: num('glow', o.glow ?? 1.8),      // brightness of emissive effects (phase glow, ripples)
