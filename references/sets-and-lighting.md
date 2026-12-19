@@ -59,6 +59,36 @@ without overlaps. For lit windows that switch off by day, pass your own emissive
 `street.js` in the starter shows every option on one street (`?snow=1` for winter). Pick from it; do not reuse its
 row of houses as is.
 
+## Sky (`lib/sky.js`)
+
+**The sky is never a flat colour.** An empty sky reads as unfinished as an empty street. Every outdoor film gets a
+gradient dome and drifting clouds; at night also stars and a moon with a soft glow; at dusk warm clouds and a few
+stars. All in code, no images.
+
+```js
+import { createSky } from './lib/sky.js';
+const sky = createSky(E, { time: 'night', clouds: 22, size: [22, 44], seed: 3,
+                           moon: { dir: [-16, 80, 30], size: 2.1 } });   // dir = a direction in set coordinates
+sky.setTime(day ? 'day' : 'night');   // 'day' | 'dusk' | 'night' | 'overcast', or { top, horizon, cloudTop, ... }
+```
+
+| option | default | what it does |
+|---|---|---|
+| `time` | `'day'` | palette: dome top and horizon colours, cloud top and bottom, stars, moon, sun |
+| `clouds`, `size`, `height`, `dist` | 22, [22, 44] m, [14, 50] m, [110, 165] m | how many puffy clouds, how wide, how high, how far |
+| `drift` | 1.2 m/s | sideways drift (each cloud a little faster or slower) |
+| `stars`, `starSize` | 700, 2.6 px | night stars, twinkling slowly |
+| `moon`, `sun` | moon on / sun off | `{ dir, size (degrees), color, glow, halo, haloSize }`; `moon: false` hides it |
+| `seed` | 3 | another seed = other clouds |
+
+- The sky follows the camera, so it never ends behind a hill and the far plane never cuts it. The engine updates it
+  after the scene's `setFrame` (`E.afterFrame`), so cuts, exports and motion-blur sub-frames all match.
+- Clouds are spread around the whole horizon (stratified), so every camera direction has some, and they always pass
+  in front of the moon. Keep the moon's direction the same in every shot of one place.
+- Choose the time from the story (a midnight story is a night sky, a school morning is day); switch it per shot
+  with `setTime`. Rooms seen through a window show the same sky.
+- Low cameras looking up and wide shots show the most sky: check one still per such shot for at least one cloud.
+
 ## Cut-away rooms (the Max house)
 
 A doll-house section: back wall and side walls, no front wall, floors stacked (bedroom z = 2.6, kitchen z = 0,
@@ -83,7 +113,7 @@ write the chosen values back into the scene. Measured against the Blender render
 floors and ceilings), this recipe lands within about 5-10%. Ceilings come out slightly warmer than Blender's grey-blue.
 
 Outdoor sets: raise the hemisphere to 0.9 with a green-brown ground colour, sun 3.0, drop the ceiling and bounce panels,
-add a large ground plane and a sky colour; fog (`scene.fog`) for depth.
+add a large ground plane and a sky from `lib/sky.js` (never a flat colour); fog (`scene.fog`) for depth.
 
 ## Look rules
 

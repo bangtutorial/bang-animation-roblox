@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.0 — 2026-12-19
+
+**Skies that are never empty.** New `lib/sky.js`: a gradient dome (day, dusk, night, overcast), puffy cartoon clouds
+that drift around the whole horizon, twinkling stars and a moon (or sun) with a soft glow, all in code. It follows the
+camera and updates after each frame through the new `E.afterFrame` hook, so exports and motion blur match. `town.js`
+and `street.js` use it; the rule is in SKILL.md and `references/sets-and-lighting.md`. The preview player no longer
+shows the technical line (length, fps, frames, GPU) under the title.
+
 ## 1.4.1 — 2026-12-19
 
 New icon (`icon.png`). The "free & offline" wording is gone from the README (badge and section),

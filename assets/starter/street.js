@@ -5,10 +5,12 @@
 import { createEngine, PI } from './lib/engine.js';
 import { createKit } from './lib/kit.js';
 import { createBuildings } from './lib/buildings.js';
+import { createSky } from './lib/sky.js';
 import * as CT from './lib/codetex.js';
 
 const SNOW = new URLSearchParams(location.search).get('snow') === '1';
 const E = createEngine({ width: 1920, height: 1080, lens: 30, sky: SNOW ? '#C9DDF0' : '#9FD3FF' });
+createSky(E, { time: SNOW ? 'overcast' : 'day', seed: 5 });
 const { mat, box } = createKit(E);
 const B = createBuildings(E);
 

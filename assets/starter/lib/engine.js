@@ -157,8 +157,12 @@ export function createEngine(o = {}) {
   const hud = Object.assign(document.createElement('div'), { id: 'hud' });
   if (MODE === 'scene') document.body.appendChild(hud);
   let setFrameFn = () => {}, first = 1, last = 1, label = '', cur = 1, playing = false, t0 = 0;
+  // afterFrame((f) => ...): runs after the scene's setFrame, once the camera is placed (the sky uses it).
+  const afterFns = [];
+  const afterFrame = (fn) => afterFns.push(fn);
   function setFrame(f) {
     setFrameFn(f);
+    for (const fn of afterFns) fn(f);
     hud.textContent = `${label} frame ${f.toFixed(0)} / ${last}   ${((f - 1) / FPS).toFixed(2)} s`;
   }
   // overlay((ctx, f, W, H) => { ... }): 2D drawing on top of the 3D picture at frame f, in 1080x1920 pixels.
@@ -277,5 +281,5 @@ export function createEngine(o = {}) {
     window.mp = { setFrame: (f) => { cur = f; draw(); }, exportFrames, saveStill, ready, L, renderNow, glInfo, ...(opts.extra || {}) };
   }
 
-  return { THREE, W, H, FPS, L, renderer, scene, SET, camera, composer, texture, lights, aim, renderNow, overlay, setBlur, start, ready };
+  return { THREE, W, H, FPS, L, renderer, scene, SET, camera, composer, texture, lights, aim, renderNow, overlay, setBlur, afterFrame, start, ready };
 }

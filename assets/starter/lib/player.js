@@ -47,8 +47,6 @@ export async function mountPlayer(api, cfg) {
   chapters.forEach((c, i) => { c.end = i + 1 < chapters.length ? chapters[i + 1].t : T1; });
   $('title').textContent = shots?.title || api.label || 'Preview';
   document.title = 'Preview · ' + $('title').textContent;
-  const gi = api.glInfo();
-  $('meta').textContent = `${fmt(T1 - T0)} · ${FPS} fps · frames ${first}-${last} · ${gi.software ? 'CPU (software WebGL)' : 'GPU'}: ${gi.renderer}`;
 
   // ---------------------------------------------------------------- clock: the soundtrack, or a silent clock
   const audio = new Audio();
@@ -56,7 +54,7 @@ export async function mountPlayer(api, cfg) {
   if (useAudio) {
     audio.preload = 'auto';
     audio.src = cfg.audio;
-    audio.addEventListener('error', () => { useAudio = false; $('meta').textContent += ' · no soundtrack found (silent)'; });
+    audio.addEventListener('error', () => { useAudio = false; console.warn('preview: no soundtrack found, playing silent'); });
   }
   const now = () => {
     if (useAudio) return audio.currentTime;

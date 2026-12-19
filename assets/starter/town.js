@@ -9,9 +9,11 @@ import { createAvatarKit, EXPR } from './lib/avatar.js';
 import { actor, cameraCuts } from './lib/anim.js';
 import { createCrowd, clearPath } from './lib/crowd.js';
 import { createBuildings } from './lib/buildings.js';
+import { createSky } from './lib/sky.js';
 import * as CT from './lib/codetex.js';
 
 const E = createEngine({ sky: '#9FD3FF' });
+const sky = createSky(E, { time: 'day', seed: 2 });        // never a flat sky: gradient + drifting clouds
 const { mat, box, panel } = createKit(E);
 const AV = createAvatarKit(E);
 

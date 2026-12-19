@@ -6,7 +6,7 @@
 
 **An agent skill for narrated 3D kids' shorts with blocky avatar characters: written, built, previewed and rendered in three.js.**
 
-[![Version](https://img.shields.io/badge/version-1.4.1-2f6fd6?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.5.0-2f6fd6?style=flat-square)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-3fa34d?style=flat-square)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-1c2a4a?style=flat-square)](#install)
 [![three.js](https://img.shields.io/badge/three.js-r187-000000?style=flat-square)](https://threejs.org)
@@ -40,7 +40,8 @@ the story at hand, never copied from the example.
   top, back, sides, ponytails, curls, buns), faces with options (eye shape, brows, lashes, freckles, glasses,
   moustache, wrinkles), 8 swappable expressions, outfits drawn in code.
 - **Towns that feel lived in**: houses with gable, hip, shed or flat roofs, porches, chimneys with smoke, shops with
-  awnings and signs, trees, fences, mailboxes, lamps, cars and snow, scattered so the paths and camera lines stay clear.
+  awnings and signs, trees, fences, mailboxes, lamps, cars and snow, scattered so the paths and camera lines stay clear,
+  under a sky with drifting clouds (and stars and a glowing moon at night).
 - **Animation toolkit**: actor tracks (move, turn, pose, walk, expressions), crowds of extras that look, point, jump and
   cheer, camera cuts and whip pans, motion blur, 2D overlays for end cards.
 - **Sound**: the narration pitched up to a kid voice without changing its length, cartoon effects synthesized in
@@ -157,7 +158,7 @@ assets/starter/                the three.js project to copy into a film folder
   scene.js                     worked example, shot S01
   town.js · street.js          town-rule demo · buildings catalogue
   lineup.js                    cast check
-  lib/                         engine, kit, buildings, avatar, crowd, anim, codetex, captions, player, three.js r187
+  lib/                         engine, kit, buildings, sky, avatar, crowd, anim, codetex, captions, player, three.js r187
 assets/scripts/                word timings, SFX synth, soundtrack mixer, render, encoders, captions
 docs/                          README images
 ```
