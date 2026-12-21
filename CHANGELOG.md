@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.1 — 2026-12-22
+
+**Two-line captions sit close together in the MP4, as in the preview.** The burned-in line break used the font's full
+box height (160 px at size 160) and left a wide gap; `captions.py` now places each row itself, one em apart (91 px).
+
 ## 1.7.0 — 2026-12-19
 
 **Creatures are not blocks.** New `lib/creature.js` sculpts monsters, giants, animals and other non-human characters

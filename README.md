@@ -6,7 +6,7 @@
 
 **An agent skill for narrated 3D kids' shorts with blocky avatar characters: written, built, previewed and rendered in three.js.**
 
-[![Version](https://img.shields.io/badge/version-1.7.0-2f6fd6?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.7.1-2f6fd6?style=flat-square)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-3fa34d?style=flat-square)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-1c2a4a?style=flat-square)](#install)
 [![three.js](https://img.shields.io/badge/three.js-r187-000000?style=flat-square)](https://threejs.org)

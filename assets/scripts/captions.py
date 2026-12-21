@@ -137,10 +137,16 @@ def write_ass(ev, path, font='Bangers', size=SIZE, safe=SAFE):
     for e in ev:
         rows, s = fit(e.get('parts', [{'t': e['text'], 'key': e['key']}]), measure, outline, safe)
         # ASS colours are &HBBGGRR: &H0000E1FF& is yellow; each keyword is coloured on its own, then back to white
-        txt = '\\N'.join(' '.join(('{\\c&H0000E1FF&}%s{\\c&H00FFFFFF&}' % p['t']) if p['key'] else p['t'] for p in r) for r in rows)
         pop = (r'\fscx%(a)d\fscy%(a)d\t(0,70,\fscx%(b)d\fscy%(b)d)\t(70,140,\fscx%(c)d\fscy%(c)d)'
                % {'a': round(72 * s), 'b': round(112 * s), 'c': round(100 * s)})
-        lines.append('Dialogue: 0,%s,%s,Word,,0,0,0,,{\\pos(540,%d)%s}%s' % (ts(e['start']), ts(e['end']), e['y'], pop, txt))
+        # One event per row: a libass line break is as tall as the font's whole box (160 px at size 160) and leaves a
+        # wide gap. The rows sit one em apart instead, like line-height 1 in the preview player.
+        for i, row in enumerate(rows):
+            dy = (i - (len(rows) - 1) / 2) * measure.em * s
+            where = (r'\move(540,%.1f,540,%.1f,0,50)' % (e['y'] + dy * 0.72, e['y'] + dy) if dy
+                     else r'\pos(540,%d)' % e['y'])          # the rows open up together with the pop
+            txt = ' '.join(('{\\c&H0000E1FF&}%s{\\c&H00FFFFFF&}' % p['t']) if p['key'] else p['t'] for p in row)
+            lines.append('Dialogue: 0,%s,%s,Word,,0,0,0,,{%s%s}%s' % (ts(e['start']), ts(e['end']), where, pop, txt))
     with open(path, 'w', encoding='utf-8') as f:
         f.write('[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\nScaledBorderAndShadow: yes\n\n')
         f.write('[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, '
