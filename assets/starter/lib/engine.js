@@ -68,6 +68,7 @@ export function createEngine(o = {}) {
   SET.rotation.x = -PI / 2;
   scene.add(SET);
   const camera = new THREE.PerspectiveCamera(lensFov(o.lens ?? 36), W / H, 0.05, 200);
+  camera.layers.enable(1);                                 // layer 1: seen by the camera, left out of water reflections
 
   // ---------------------------------------------------------------- textures
   // src is a <canvas> (code-drawn, the default) or a path/URL to an image file (optional image route).
@@ -135,16 +136,22 @@ export function createEngine(o = {}) {
   const gtao = new GTAOPass(scene, camera, W, H);
   gtao.updateGtaoMaterial({ radius: L.aor, distanceExponent: 1, thickness: 1, scale: 1, samples: 16 });
   gtao.blendIntensity = L.ao;
+  // Leaves and petals carry soft, rounded normals that may point away from the lens; turned towards it they are shaded, not black.
+  gtao.normalMaterial.onBeforeCompile = (s) => {
+    s.vertexShader = 'varying vec3 vToEye;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vToEye = -mvPosition.xyz;');
+    s.fragmentShader = 'varying vec3 vToEye;\n' + s.fragmentShader.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n if (dot(normal, vToEye) < 0.) normal = -normal;');
+  };
   // See-through layers that write no depth (face stickers, clouds, glows) are not solid. The passes that draw the scene
   // again for its shape (this one, the depth of field) would count their empty parts too: a pale box around every face.
-  // An avatar's own body stays in while it is see-through (the phase effect).
+  // An avatar's own body stays in while it is see-through (the phase effect). userData.distant = far scenery (a forest on the
+  // hills), too far away for either pass to show.
   const seeThrough = (m) => m.transparent && !m.depthWrite && (!m.userData.avatar || m.userData.noDepth);
   function solidOnly(pass) {
     const render = pass.render.bind(pass);
     pass.render = (...a) => {
       const off = [];
       scene.traverseVisible((o) => {
-        if (o.isMesh && o.layers.mask && [].concat(o.material).every(seeThrough)) { off.push([o, o.layers.mask]); o.layers.mask = 0; }
+        if (o.isMesh && o.layers.mask && (o.userData.distant || [].concat(o.material).every(seeThrough))) { off.push([o, o.layers.mask]); o.layers.mask = 0; }
       });
       render(...a);
       for (const [o, mask] of off) o.layers.mask = mask;

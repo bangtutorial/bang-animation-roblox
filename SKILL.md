@@ -5,7 +5,7 @@ license: MIT
 metadata:
   author: Bang Tutorial
   author_url: https://youtube.com/bangtutorial
-  version: "1.8.1"
+  version: "1.9.0"
   updated: "2026-12-19"
 ---
 
@@ -99,7 +99,11 @@ connector; never wait on a connector.
 
 12. **Extra effects only when the story or the user asks** (`lib/effects.js`): grass, flowers and forests by instancing, water
     that mirrors the set, stains and moss on one old building, a colour mood per scene. Nothing is on by default. Take the
-    colours and amounts from the story, never from the demo (`references/sets-and-lighting.md`).
+    colours and amounts from the story, never from the demo (`references/sets-and-lighting.md`). **Detailed nature** (`lib/nature.js`:
+    grown trees, roots, moss, mounds, climbers, light shafts, computed surfaces) works the same way, and the species comes from the
+    place in the story. Trees the camera comes near are grown (`NT.tree`, `NT.species`), far ones are `FX.forest`; ball trees
+    (`B.tree`) only for a deliberately blocky look. **Falling leaves or petals are never added on your own**: only when the story
+    needs them or the user asks.
 13. **Every sign is read before the preview**: use `CT.board(text, [w, h])` or the house option `sign: { text, bg, ink }`, so the
     text is centred and fits its board. Check one still per sign.
 
@@ -113,6 +117,8 @@ assets/starter/            copy this folder into the project as three/
   street.js                catalogue of lib/buildings.js: every roof type, porches, a shop, chimney smoke, props (?snow=1)
   park.js                  demo of the optional effects: pond with reflections, grass, flowers, forest, one weathered house,
                            a colour mood per shot (?fx=none = without them)
+  grove.js                 demo of the detailed nature: a grown tree on a stone mound, two more species, roots, moss, climbers,
+                           curved roof tiles, computed surfaces, a mixed forest, light shafts (?nature=none = without them)
   town.js                  12 s demo of the town-rule visual grammar: aerial, rule poster, whip pan, tracking run,
                            crowd turning and jumping, close-up, cheer, end card
   lineup.js                cast check: every character side by side, turning (landscape)
@@ -131,6 +137,12 @@ assets/starter/            copy this folder into the project as three/
                            toy-plastic avatars, outdoor haze (no bloom, no grade); ?look=flat turns it off
   lib/effects.js           optional extras, off unless called: instanced plants and copies, planar reflections, weathering,
                            colour moods, blob() outlines
+  lib/nature.js            optional detailed nature, off unless called: NT.tree, species, mound, climbers, litter, rays, surfaces,
+                           falling (only on request)
+  lib/grow.js              the shapes behind it: branching (space colonization), roots, carved bark, stones, leaf clusters, moss
+  lib/forest.js            leafy trees for the distance: broad, tall, pine, palm, bush (used by FX.forest)
+  lib/pbr.js               computed surfaces: plaster, asphalt, paver, concrete, tile, bark, rock, soil, lawn, wood
+  lib/rays.js              shafts of sunlight from the sun's shadow map (used by NT.rays)
   lib/creature.js          sculpted non-human characters from parts: skull, muzzle, nose, hinged jaw (cavity, tongue,
                            teeth/fangs), cheeks, 1-3 eyes in sockets (round/slit, glow) with lids and brow ridges, horns,
                            ears, crest, spikes, tail, claws; real fur (shells) or smooth skin; 8 expressions; face/palm points

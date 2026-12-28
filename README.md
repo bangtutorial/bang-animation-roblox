@@ -6,7 +6,7 @@
 
 **An agent skill for narrated 3D kids' shorts with blocky avatar characters: written, built, previewed and rendered in three.js.**
 
-[![Version](https://img.shields.io/badge/version-1.8.1-2f6fd6?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.9.0-2f6fd6?style=flat-square)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-3fa34d?style=flat-square)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-1c2a4a?style=flat-square)](#install)
 [![three.js](https://img.shields.io/badge/three.js-r187-000000?style=flat-square)](https://threejs.org)
@@ -89,7 +89,15 @@ in summer and with `?snow=1`.
 <img src="docs/effects.jpg" alt="The same park without and with the optional effects, three shots" width="100%">
 
 `park.js`, the same set without and with `lib/effects.js`: a pond that mirrors the people and the houses, grass, flowers and
-a forest, one weathered house next to a clean one, and a colour mood per shot. All in code, all off unless a story needs them.
+a leafy forest, one weathered house next to a clean one, and a colour mood per shot. All in code, all off unless a story needs them.
+
+### Detailed nature, when the story wants it
+
+<img src="docs/nature.jpg" alt="A village green with a grown tree, its mossy roots, the view up into the crown, and a mixed forest on the hills" width="100%">
+
+`grove.js`, a demo of `lib/nature.js`: trees that branch towards the light, roots between mossy stones, petals the sun shines
+through, curved roof tiles, computed paving and plaster, a mixed forest, soft shafts of light. The species, colours and
+amounts come from your story; nothing is on by default, and falling leaves only appear when you ask for them.
 
 ### The preview player
 
@@ -167,9 +175,9 @@ references/
 assets/starter/                the three.js project to copy into a film folder
   player.html · index.html     preview player · scene page for stills and export
   scene.js                     worked example, shot S01
-  town.js · street.js · park.js   town-rule demo · buildings catalogue · optional effects
+  town.js · street.js · park.js · grove.js   town-rule demo · buildings catalogue · optional effects · detailed nature
   lineup.js                    cast check
-  lib/                         engine, kit, buildings, sky, cinematic, effects, creature, avatar, crowd, anim, codetex, captions, player, three.js r187
+  lib/                         engine, kit, buildings, sky, cinematic, effects, nature, forest, pbr, creature, avatar, crowd, anim, codetex, captions, player, three.js r187
 assets/scripts/                word timings, SFX synth, soundtrack mixer, render, encoders, captions
 docs/                          README images
 ```

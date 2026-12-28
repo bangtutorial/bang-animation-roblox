@@ -116,7 +116,8 @@ FX.grass({ areas: [[-12, -9, 12, 6]], skip: (x, y) => pond.inside(x, y, 1.05) ||
 
 | call | what it adds | notes |
 |---|---|---|
-| `FX.grass`, `FX.flowers`, `FX.forest` | thousands of blades, flowers and distant trees that sway in the wind | instancing: one draw call each. `skip(x, y)` keeps them off paths, houses, water and the actors' marks; `colors` from the story's palette. `forest({ areas, hills, count })` fills the space behind a town |
+| `FX.grass`, `FX.flowers` | thousands of blades and flowers that sway in the wind | instancing: one draw call each. `skip(x, y)` keeps them off paths, houses, water and the actors' marks; `colors` from the story's palette |
+| `FX.forest({ areas, hills, count, kinds })` | a leafy mixed forest behind a town or on the hills | `kinds` = shares of `broad`, `tall`, `pine`, `palm`, `bush`: palms on a tropical coast, pines in the mountains. `colors: [dark, light]` or one pair per kind; `accents` = share of trees in an `accent` colour (0 = none). Full detail within `near` (24 m) of `center`, lighter trees beyond |
 | `FX.copies(geo, mat, list)` | the same for any prop: bricks, books, candles, stones | `mergeParts()` joins several small shapes into one first |
 | `FX.water`, `FX.puddles` | a pond, canal or wet street that mirrors people, houses and sky | planar reflection. All water lies at one height (`waterZ`, 0.03). `ripple: 0` is a mirror. Costs about one more pass, only while water is in view |
 | `FX.weather(target, { amount, moss })` | uneven colour, rain streaks, splashed dirt, moss on roofs and at the foot of walls | on the buildings you name, nothing else. 0.3 lived in, 0.8 old, 1 a ruin. A cheerful toy town stays clean |
@@ -126,6 +127,44 @@ FX.grass({ areas: [[-12, -9, 12, 6]], skip: (x, y) => pond.inside(x, y, 1.05) ||
 - Reflections show the underside of what stands near the bank: check one still per water shot.
 - `?fx=none` or `?fx=water,plants` in the URL, or `FX.set('grade', false)`, compares with and without.
 - Measured on an RTX 3070 Ti in a scene with 32,000 blades, 2,400 trees and a pond: 9 ms per frame without, 14 ms with all.
+
+## Detailed nature and surfaces (`lib/nature.js`, `lib/pbr.js`)
+
+For outdoor sets that deserve more than simple props: trees that really branch, roots, moss, stones, climbing plants, curved
+roof tiles, streets and walls with real relief, shafts of sun. All computed in code, no images. **Nothing is on by default
+and there is no house species**: the tree, its colour and its surroundings come from the story (a mango tree in a village
+yard, a bare oak on a windy hill, birches around a lake). `grove.js` shows every call once (`?nature=none` = without).
+
+```js
+import { createNature } from './lib/nature.js';
+const sun = E.lights.sun({ from: [-0.86, -0.42, 0.72], size: 20 });
+const NT = createNature(E, { sun });                                   // after the set, before createCinematic
+const hill = NT.mound({ at: [0, 6], r: 1.8, h: 0.45, stones: 22, moss: 0.7 });
+NT.tree({ at: [0, 6], height: 7, spread: 3.4, shape: 'umbrella', color: '#5C9238', roots: true, moss: 0.6,
+          ground: hill.ground, avoid: (x, y, z) => insideHouse(x, y, z) });
+const birch = NT.species({ height: 5, spread: 1.1, shape: 'oval', color: '#A9BF4A', bark: '#EDE6DA' });
+birch([5, 9, 0]); birch([-6, 8, 0], 1.2, 2);                            // at, scale, turn
+```
+
+| call | what it adds | notes |
+|---|---|---|
+| `NT.tree({ ... })` | one grown tree: branches search for light inside the crown, carved bark, leaves or flowers the sun shines through | `height`, `spread` (crown radius), `clear` (bare trunk), `shape` `round` / `umbrella` / `oval`, `leaves` `'leaf'` / `'blossom'` / `'none'`, `color` or `colors: [heart, middle, tip]`, `density`, `gnarl` 0 straight to 0.8 twisted, `bark`, `moss`, `seed`. `roots: true` feel their way over `ground(x, y)`; `avoid(x, y, z)` keeps the crown out of houses and off the actors |
+| `NT.species({ ... })` | the same tree, grown once and planted many times | returns `(at, scale, turn)`. Use two or three species, not one repeated |
+| `NT.mound({ ... })` | earth and stones around a tree, a bed, a rockery | returns `.ground(x, y)` for roots, props and feet |
+| `NT.climbers({ from, to, out, height, cover })` | ivy on a wall | `from` and `to` run along the foot of the wall, `out` points away from it |
+| `NT.litter({ at, r, count, color, shape })` | leaves or petals lying still on the ground | `z` = a height, or `(x, y) => height` (null = keep that spot clean) |
+| `NT.rays({ amount })` | shafts of sun past roofs and through the crowns | call it after the trees. Soft on purpose: it never glares. Best with a low sun from the side |
+| `NT.falling({ color, shape, wind, when })` | leaves or petals in the air | **never on your own**: only when the story needs it (autumn, a storm, a wedding) or the user asks |
+| `NT.surfaces.apply(target, name)` | colour, relief, roughness and crevice shade on a set piece, or on the plain walls of a building | `plaster`, `asphalt`, `paver`, `concrete`, `tile`, `bark`, `rock`, `foliage`, `soil`, `lawn`, `wood`; `tint`, `gain`, `bump`. Fine on streets, walls and paths; a big empty field shows the repeat, so cover it with grass |
+| `roofLook: 'pantiles'` in `B.house` | real curved clay tiles on a gable roof | each tile a little different; `'tiles'` is the drawn version |
+
+- **Trees near the camera are grown, trees far away are `FX.forest`.** `B.tree` (a trunk with a few faceted balls) is only for a
+  deliberately blocky toy look: next to anything detailed it reads as unfinished.
+- Plan the tree like an actor: check one still of every shot for branches through heads, crowns through roofs, a trunk
+  behind a face. Move the tree or pass `avoid`, do not shrink it.
+- Blocky people and detailed surroundings go well together; keep the people exactly as they are.
+- The page needs about 10 seconds to load instead of 4 (trees are grown and surfaces computed once). Measured on an RTX
+  3070 Ti: `grove.js` 17 ms per frame with, 13 ms without. On a slow PC lower `density`, `count` and the number of species.
 
 ## Toy-realism layer (`lib/cinematic.js`)
 

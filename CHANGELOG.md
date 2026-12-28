@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.9.0 — 2026-12-29
+
+**Detailed nature, optional** (`lib/nature.js`, demo `grove.js`). Trees that branch by themselves towards the light, roots that
+crawl between the stones, carved bark, leaves and petals the sun shines through, mounds, moss, climbers, shafts of light. Species,
+shape, colours and amounts are parameters: there is no default tree. Falling leaves are a separate call, never on by themselves.
+
+**A real forest.** `FX.forest()` plants leafy trees of several kinds (broad, tall, pine, palm, bush) that grow in patches, instead of
+one faceted ball tree repeated. New options `kinds`, `colors` per kind, `accent`, `near`; the old ones still work.
+
+**Computed surfaces** (`lib/pbr.js`): asphalt, herringbone pavers, plaster, wood, rock and more with relief and roughness, no photos.
+`B.house({ roofLook: 'pantiles' })` lays real curved roof tiles.
+
+**The preview server** keeps up to 64 connections waiting, so a scene no longer fails to load now and then on a busy PC.
+
 ## 1.8.1 — 2026-12-29
 
 **No pale box around the faces.** The face sticker is mostly see-through, but the ambient shading and the depth of field

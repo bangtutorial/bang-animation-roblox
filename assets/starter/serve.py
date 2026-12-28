@@ -119,11 +119,15 @@ def make_handler(out_dir, state):
     return H
 
 
+class Server(http.server.ThreadingHTTPServer):
+    request_queue_size = 64          # a scene loads 20+ modules at once; the default of 5 drops some on a busy PC
+
+
 def serve(port, out_dir, state=None, quiet=False):
     state = {} if state is None else state
     if quiet:
         state['quiet'] = True
-    srv = http.server.ThreadingHTTPServer(('127.0.0.1', port), make_handler(os.path.abspath(out_dir), state))
+    srv = Server(('127.0.0.1', port), make_handler(os.path.abspath(out_dir), state))
     return srv, state
 
 

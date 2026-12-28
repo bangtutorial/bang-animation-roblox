@@ -14,6 +14,7 @@
 // Switches for tests: ?fx=none, ?fx=plants,water,grade,weather, or FX.set('water', false) in the console.
 import * as THREE from 'three';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { plantForest } from './forest.js';
 
 const T = THREE, Q = new URLSearchParams(location.search);
 const KEYS = ['plants', 'water', 'grade', 'weather'];
@@ -107,23 +108,21 @@ export function createEffects(E, o = {}) {
     stats.flowers = (stats.flowers || 0) + list.length;
     return copies(mergeParts(parts), windy(new T.MeshStandardMaterial({ vertexColors: true, roughness: .7 }), .02), list);
   }
-  // A forest for the distance: areas on flat ground, hills [[x, y, radius, flatness]] for spheres scaled in z whose
-  // centre is at z = hillZ. Trees near the camera are better built with B.tree (more detail).
-  function forest({ areas = [], hills = [], hillZ = -2, count = 500, height = [2.4, 4.4], colors = ['#63A848', '#93CC5E'], accent = '#D8CF58', accents = .12, trunk = '#6B4A30', skip = never, clearings = true }) {
-    const parts = [{ geo: new T.CylinderGeometry(.06, .09, .42, 7).rotateX(Math.PI / 2).translate(0, 0, .2), color: trunk }];
-    for (const [x, y, z, r, c] of [[0, 0, .62, .3, '#FFFFFF'], [.2, .06, .5, .21, '#E6ECE0'], [-.19, -.08, .52, .22, '#EEF2E8'], [.03, -.12, .84, .19, '#FFFFFF']])
-      parts.push({ geo: new T.IcosahedronGeometry(r, 0).rotateX(x * 9).rotateZ(z * 5).translate(x, y, z), color: c });
+  // A forest for the distance: areas on flat ground, hills [[x, y, radius, flatness]] for spheres scaled in z whose centre is
+  // at z = hillZ. Leafy trees of several kinds (lib/forest.js): kinds = shares of 'broad', 'tall', 'pine', 'palm', 'bush', from the
+  // place in the story; colors [dark, light], or per kind { broad: [..], pine: [..] }; accents = share in an accent colour.
+  // near = metres from center with full detail. For single trees close to the camera use NT.tree() in lib/nature.js.
+  function forest({ areas = [], hills = [], hillZ = -2, count = 500, height = [2.4, 4.4], skip = never, clearings = true, seed = o.seed ?? 5, ...look }) {
     const size = [...areas.map((a) => (a[2] - a[0]) * (a[3] - a[1])), ...hills.map(([, , r]) => Math.PI * r * r)], sum = size.reduce((a, b) => a + b, 0), list = [];
-    const add = (x, y, z) => { const h = height[0] + (height[1] - height[0]) * R(); list.push([x, y, z, R() * 6.283, h * (.85 + .3 * R()), h, 0, mix(mix(colors[0], colors[1], R()), accent, R() < accents ? .55 : 0)]); };
     size.forEach((s, k) => { const n = Math.round((count * s) / sum);
       for (let i = 0, got = 0; got < n && i < n * 6; i++) {
         let x, y, z = 0;
         if (k < areas.length) { const a = areas[k]; x = a[0] + R() * (a[2] - a[0]); y = a[1] + R() * (a[3] - a[1]); if (clearings && Math.sin(x * .21) + Math.cos(y * .27) < -.5) continue; }
         else { const [hx, hy, hr, flat] = hills[k - areas.length], a = R() * 6.283, d = hr * .98 * Math.sqrt(R()); x = hx + d * Math.cos(a); y = hy + d * Math.sin(a); z = hillZ + flat * Math.sqrt(hr * hr - d * d) - .15; if (z < .05) { got++; continue; } }
-        if (skip(x, y)) continue; add(x, y, z); got++;
+        if (skip(x, y)) continue; list.push([x, y, z, height[0] + (height[1] - height[0]) * R()]); got++;
       } });
     stats.trees = (stats.trees || 0) + list.length;
-    return copies(mergeParts(parts), new T.MeshStandardMaterial({ vertexColors: true, roughness: .9 }), list, { cast: true });
+    const g = plantForest(E, list, { seed, ...look }); plants.add(g); return g;
   }
 
   // ================================================================ water: the set mirrored in a flat plane (planar reflection)

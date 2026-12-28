@@ -11,6 +11,8 @@
 import * as THREE from 'three';
 import { boxGeo, projBoxGeo, glows } from './kit.js';
 import * as CT from './codetex.js';
+import { pantileGeo } from './grow.js';
+import { createPBR } from './pbr.js';
 
 const PI = Math.PI;
 
@@ -38,7 +40,7 @@ export function createBuildings(E) {
   }
   function roofMat(look, color) {
     if (look === 'shingles') return M('shingle' + color, { map: CT.shingles({ color }), tile: 0.8 });
-    if (look === 'tiles') return M('tiles' + color, { map: CT.roofTiles({ color }), tile: 0.9 });
+    if (look === 'tiles' || look === 'pantiles') return M('tiles' + color, { map: CT.roofTiles({ color }), tile: 0.9 });
     return plain(color, 0.7);
   }
   // ------------------------------------------------------------ geometry helpers
@@ -77,8 +79,19 @@ export function createBuildings(E) {
     parent.add(mesh);
     return mesh;
   }
+  // roofLook 'pantiles': real curved clay tiles laid on a sloped slab, each a little different in colour
+  let panG = null;
+  function pantiles(slab, across, slope, th, ridge, sd, color) {
+    const nx = Math.round(across / 0.24), ny = Math.round(slope / 0.29), w = across / nx, h = slope / ny, turn = ridge === 'x' ? (sd > 0 ? PI : 0) : (sd * PI) / 2, r = CT.rng(Math.round(across * 100) + sd + 7);
+    const im = new T.InstancedMesh((panG ??= pantileGeo()), createPBR(E).material('tile'), nx * ny), at = new T.Matrix4(), rot = new T.Matrix4().makeRotationZ(turn), tilt = new T.Matrix4(), base = new T.Color(color), c = new T.Color(), v = new T.Vector3();
+    for (let j = 0, i = 0; j < ny; j++) for (let k = 0; k < nx; k++, i++) {
+      v.set(-across / 2 + (k + 0.5) * w, -slope / 2 + (j + 0.5) * h, 0).applyMatrix4(rot); at.makeTranslation(v.x, v.y, th / 2 - 0.01).multiply(rot).multiply(tilt.makeRotationX(0.035 * (r() - 0.2))).scale(v.set(w, h * 1.02, 0.3));
+      im.setMatrixAt(i, at); im.setColorAt(i, c.copy(base).offsetHSL((r() - 0.5) * 0.02, (r() - 0.5) * 0.12, (r() - 0.5) * 0.1));
+    }
+    slab.add(im);
+  }
   // two sloped slabs from the ridge to the eaves (+ snow on top)
-  function gableSlabs(parent, S, L, pitch, top, ridge, ov, m, snow) {
+  function gableSlabs(parent, S, L, pitch, top, ridge, ov, m, snow, pan = null) {
     const a = Math.atan(pitch), se = S / 2 + ov, sl = Math.hypot(se, se * pitch), t = 0.12;
     const zr = top + (S / 2) * pitch;                                     // ridge height on the wall line
     for (const sd of [-1, 1]) {
@@ -87,8 +100,8 @@ export function createBuildings(E) {
       for (const [mat, th, off] of snow ? [[m, t, 0], [snowM, 0.09, t]] : [[m, t, 0]]) {
         const c = [mid[0] + n[0] * (th / 2 + off), mid[1] + n[1] * (th / 2 + off)];
         const len = mat === snowM ? L + 2 * ov - 0.08 : L + 2 * ov, wid = mat === snowM ? sl - 0.05 : sl;
-        if (ridge === 'x') blk(parent, [len, wid, th], [0, c[0], c[1]], mat, 0.02, [-sd * a, 0, 0]);
-        else blk(parent, [wid, len, th], [c[0], 0, c[1]], mat, 0.02, [0, sd * a, 0]);
+        const slab = ridge === 'x' ? blk(parent, [len, wid, th], [0, c[0], c[1]], mat, 0.02, [-sd * a, 0, 0]) : blk(parent, [wid, len, th], [c[0], 0, c[1]], mat, 0.02, [0, sd * a, 0]);
+        if (pan && !snow) pantiles(slab, len, wid, th, ridge, sd, pan);
       }
     }
     return zr;
@@ -99,7 +112,7 @@ export function createBuildings(E) {
   //   at [x, y, z], rot (radians), w, d, floors, floorH, base (raised plinth height), baseColor
   //   walls 'plain' | 'siding' | 'brick' | 'stucco', wall (colour), trim (corner boards, frames, fascia; null = none)
   //   roof 'gable' | 'hip' | 'flat' | 'shed', ridge 'x' (gables on the sides) | 'y' (gable faces the street),
-  //   pitch (rise / half span), overhang, roofLook 'shingles' | 'tiles' | 'plain', roofColor, snow
+  //   pitch (rise / half span), overhang, roofLook 'shingles' | 'tiles' | 'pantiles' (real curved tiles, gable roofs) | 'plain', roofColor, snow
   //   door { x, w, h, color, glass } | false, steps (count, default from base), porch true | { depth, w, roof, rail, posts }
   //   windows { x: [offsets] | count, w, h, shutters (colour) | null, box (flower box colour) | null } | false
   //   sideWindows true, lit true (warm glow) | false | a material, attic (round attic window in a street gable)
@@ -129,7 +142,7 @@ export function createBuildings(E) {
     if (p.roof === 'gable') {
       const S = p.ridge === 'x' ? d : w, L = p.ridge === 'x' ? w : d, H = (S / 2) * p.pitch;
       prism(g, S, H, L, p.ridge, top, wm);
-      ridgeTop = gableSlabs(g, S, L, p.pitch, top, p.ridge, ov, roofMat(p.roofLook, p.roofColor), p.snow);
+      ridgeTop = gableSlabs(g, S, L, p.pitch, top, p.ridge, ov, roofMat(p.roofLook, p.roofColor), p.snow, p.roofLook === 'pantiles' ? p.roofColor : null);
       if (trimM) {                                                       // fascia along the eaves
         const se = S / 2 + ov, ze = top + (S / 2) * p.pitch - se * p.pitch - 0.05;
         for (const sd of [-1, 1]) {
