@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.7.2 — 2026-12-28
+
+**Windows/low-end robustness + fork rebrand (no new deps).**
+- `render.py`: validate explicit `--browser` path; clearer Windows Edge hint; early ffmpeg PATH check with actionable install hint.
+- `encode.py`/`captions.py`/`soundtrack.py`/`word_times.py`: early ffmpeg/ffprobe checks + clearer missing-dep messages (whisper optional).
+- Docs: "No Blender needed" surfaced; Windows/low-end tips (`--gpu off --cpu-blur 1`, short `--frames` chunks, Half quality).
+- Rebrand fork to `rize-animation-roblox` (keeps upstream credit to bangtutorial/bang-animation-roblox).
+
+
 ## 1.7.1 — 2026-12-22
 
 **Two-line captions sit close together in the MP4, as in the preview.** The burned-in line break used the font's full

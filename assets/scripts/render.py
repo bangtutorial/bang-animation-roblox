@@ -42,7 +42,12 @@ BROWSERS = {
 
 def find_browser(explicit=None):
     if explicit:
-        return explicit
+        if os.path.isfile(explicit):
+            return explicit
+        w = shutil.which(explicit)
+        if w:
+            return w
+        sys.exit('browser not found: %s (pass a full path, or install Chrome/Edge)' % explicit)
     key = 'nt' if os.name == 'nt' else ('darwin' if sys.platform == 'darwin' else 'linux')
     for c in BROWSERS[key]:
         p = os.path.expandvars(c)
@@ -51,7 +56,8 @@ def find_browser(explicit=None):
         w = shutil.which(c)
         if w:
             return w
-    sys.exit('no Chrome, Edge or Chromium found: install one, or pass --browser PATH')
+    hint = ' On Windows Edge is usually already installed; try --browser msedge or pass its full path.' if os.name == 'nt' else ''
+    sys.exit('no Chrome, Edge or Chromium found: install one, or pass --browser PATH.' + hint)
 
 
 def flags(gpu, profile):
@@ -141,6 +147,10 @@ def main():
     ap.add_argument('--cpu-blur', type=int, default=1, help='motion blur samples on the CPU fallback (GPU uses the scene\'s 5); '
                     '1 = about 5x faster on SwiftShader')
     a = ap.parse_args()
+
+    if not shutil.which('ffmpeg'):
+        sys.exit('ffmpeg not found on PATH. Install it and restart the terminal '
+                 '(Windows: winget install Gyan.FFmpeg, or download from ffmpeg.org and add its bin/ folder to PATH).')
 
     three = os.path.abspath(a.three)
     proj = os.path.dirname(three)

@@ -30,6 +30,7 @@ hits, -24 to -32 for small details. pan -1 (left) .. 1 (right).
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 
@@ -42,6 +43,12 @@ SR = sfx.SR
 
 
 _RUBBERBAND = None
+
+
+def need_ffmpeg():
+    if not shutil.which('ffmpeg'):
+        sys.exit('ffmpeg not found on PATH. Install it and restart the terminal '
+                 '(Windows: winget install Gyan.FFmpeg, or download from ffmpeg.org and add its bin/ folder to PATH).')
 
 
 def has_rubberband():
@@ -84,6 +91,7 @@ def main():
     ap.add_argument('--stems', default=None)
     ap.add_argument('--lufs', type=float, default=-14.0)
     a = ap.parse_args()
+    need_ffmpeg()
     base = os.path.dirname(os.path.abspath(a.spec))
     S = json.load(open(a.spec, encoding='utf-8'))
     fps = S.get('fps', 30)

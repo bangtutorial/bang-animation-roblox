@@ -8,7 +8,9 @@ hand (keep its times) before planning shots on it.
 """
 import argparse
 import json
+import shutil
 import subprocess
+import sys
 
 ap = argparse.ArgumentParser()
 ap.add_argument('audio')
@@ -17,7 +19,13 @@ ap.add_argument('--model', default='small.en')
 ap.add_argument('--language', default='en')
 a = ap.parse_args()
 
-import whisper  # noqa: E402  (slow import, after argument errors)
+if not shutil.which('ffprobe'):
+    sys.exit('ffprobe not found on PATH (comes with ffmpeg). Install ffmpeg and restart the terminal '
+             '(Windows: winget install Gyan.FFmpeg, or download from ffmpeg.org and add its bin/ folder to PATH).')
+try:
+    import whisper  # type: ignore[import-not-found]  # noqa: E402  (slow import, after argument errors)
+except ImportError:
+    sys.exit('openai-whisper not installed. Run: pip install openai-whisper (optional, only needed for word timings).')
 
 res = whisper.load_model(a.model).transcribe(a.audio, word_timestamps=True, language=a.language)
 words = [{'w': w['word'].strip(), 's': round(w['start'], 2), 'e': round(w['end'], 2)}

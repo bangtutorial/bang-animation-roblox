@@ -20,6 +20,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 
@@ -186,6 +187,9 @@ def main():
     ap.add_argument('--chunk', type=int, default=1, help='up to N words per caption (1 = one word at a time)')
     ap.add_argument('--encoder', default='auto', help='auto (GPU first, CPU fallback) | cpu | nvenc | qsv | amf | videotoolbox')
     a = ap.parse_args()
+    if not shutil.which('ffmpeg'):
+        sys.exit('ffmpeg not found on PATH. Install it and restart the terminal '
+                 '(Windows: winget install Gyan.FFmpeg, or download from ffmpeg.org and add its bin/ folder to PATH).')
     if a.config:
         ev, style = load_config(a.config)
     elif a.words:

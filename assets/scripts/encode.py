@@ -8,6 +8,7 @@ one works here (NVENC / Quick Sync / AMF / VideoToolbox), else libx264 on the CP
 """
 import argparse
 import os
+import shutil
 import subprocess
 import sys
 
@@ -19,7 +20,7 @@ def font_arg():
     for f in ('C:/Windows/Fonts/segoeuib.ttf', '/System/Library/Fonts/Supplemental/Arial Bold.ttf',
               '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'):
         if os.path.exists(f):
-            return "fontfile='%s':" % f.replace(':', '\\:')
+            return "fontfile='%s':" % f.replace(':', r'\:')
     return ''
 
 
@@ -34,6 +35,9 @@ ap.add_argument('--compare', nargs=2)
 ap.add_argument('--labels', nargs=2, default=['A', 'B'])
 ap.add_argument('--encoder', default='auto', help='auto (GPU first, CPU fallback) | cpu | nvenc | qsv | amf | videotoolbox')
 a = ap.parse_args()
+if not shutil.which('ffmpeg'):
+    sys.exit('ffmpeg not found on PATH. Install it and restart the terminal '
+             '(Windows: winget install Gyan.FFmpeg, or download from ffmpeg.org and add its bin/ folder to PATH).')
 ENC, ENC_ARGS, ENC_GPU = encoders.pick(a.encoder)
 os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
 

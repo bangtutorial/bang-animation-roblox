@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="icon.png" width="128" alt="Bang Animation Roblox icon">
+<img src="icon.png" width="128" alt="Rize Animation Roblox icon">
 
-# Bang Animation Roblox
+# Rize Animation Roblox
 
 **An agent skill for narrated 3D kids' shorts with blocky avatar characters: written, built, previewed and rendered in three.js.**
 
-[![Version](https://img.shields.io/badge/version-1.7.1-2f6fd6?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.7.2-2f6fd6?style=flat-square)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-3fa34d?style=flat-square)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-1c2a4a?style=flat-square)](#install)
 [![three.js](https://img.shields.io/badge/three.js-r187-000000?style=flat-square)](https://threejs.org)
@@ -103,7 +103,7 @@ and jumping, a close-up, the end card.
 
 ## Quick start
 
-> *"Use bang-animation-roblox: make a 60-second 'In this town...' short about a town where shadows go to school."*
+> *"Use rize-animation-roblox: make a 60-second 'In this town...' short about a town where shadows go to school."*
 
 > *"Make a 40-second superpower-day short about a kid who can pause time."*
 
@@ -112,27 +112,27 @@ the preview link it gives you.
 
 ## Install
 
-Bang Animation Roblox follows the open **Agent Skills** layout (a folder with `SKILL.md`, `references/`, `assets/`) and
+Rize Animation Roblox follows the open **Agent Skills** layout (a folder with `SKILL.md`, `references/`, `assets/`) and
 ships as a Claude Code **plugin**.
 
 ### As a plugin (Claude Code)
 
 ```
-/plugin marketplace add bangtutorial/bang-animation-roblox
+/plugin marketplace add Rizqinus/rize-animation-roblox
 ```
 ```
-/plugin install bang-animation-roblox@bang-animation-roblox
+/plugin install rize-animation-roblox@rize-animation-roblox
 ```
 
 ### Manual
 
 ```bash
-git clone https://github.com/bangtutorial/bang-animation-roblox
+git clone https://github.com/Rizqinus/rize-animation-roblox
 ```
 
 | Agent | Where it goes |
 |---|---|
-| Claude Code | `~/.claude/skills/bang-animation-roblox` (Windows: `C:\Users\<you>\.claude\skills\bang-animation-roblox`) |
+| Claude Code | `~/.claude/skills/rize-animation-roblox` (Windows: `C:\Users\<you>\.claude\skills\rize-animation-roblox`) |
 | Codex CLI · Gemini CLI · Cursor · others | copy into the project and point the agent at `SKILL.md` |
 
 ## Requirements
@@ -140,11 +140,11 @@ git clone https://github.com/bangtutorial/bang-animation-roblox
 | To... | You need |
 |---|---|
 | Preview | Python 3 (for `serve.py`) and Chrome, Edge or Chromium |
-| Mix sound and render the MP4 | Python 3 with numpy, ffmpeg |
-| Time shots to the narration | `pip install openai-whisper` (optional, recommended) |
+| Mix sound and render the MP4 | Python 3 with numpy, ffmpeg (on Windows: `winget install Gyan.FFmpeg`) |
+| Time shots to the narration | `pip install openai-whisper` (optional, recommended; also needs ffmpeg/ffprobe on PATH) |
 | Check sounds you cannot hear | the earshot skill (optional) |
 
-A GPU makes the render fast (about 0.1 s per frame); without one it runs on the CPU, much slower, and says so first.
+No Blender needed (renders in browser + ffmpeg). A GPU makes the render fast (about 0.1 s/frame); without one it runs on CPU (SwiftShader), much slower, and says so first. Low-end tips: `--gpu off --cpu-blur 1`, smaller `--frames A-B` chunks, lower-res test runs, shorter clips.
 
 ## Layout
 
@@ -166,6 +166,10 @@ assets/starter/                the three.js project to copy into a film folder
 assets/scripts/                word timings, SFX synth, soundtrack mixer, render, encoders, captions
 docs/                          README images
 ```
+
+## Credit / upstream
+
+This fork is based on [bangtutorial/bang-animation-roblox](https://github.com/bangtutorial/bang-animation-roblox) by [Bang Tutorial](https://youtube.com/bangtutorial) (MIT). Upstream name/branding remains theirs; this repo carries the `rize-animation-roblox` fork branding and Windows/low-end robustness fixes.
 
 ## Not affiliated
 

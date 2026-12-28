@@ -99,6 +99,12 @@ sits at the caption height.
 - Loudness: `ffmpeg -i render/film.mp4 -af ebur128=peak=true -f null -` reads about -14 LUFS.
 - Tell the user what is synthesized (effects, textures) and what nobody has listened to.
 
+## Windows / low-end (no Blender)
+
+No Blender needed (browser render + ffmpeg). On Windows use Chrome/Edge (Edge usually installed). 
+Low-end tips: shorter clips/chunks (`--frames A-B`), CPU fallback `--gpu off --cpu-blur 1` (slower but works), preview Quality Half, close heavy apps, keep test renders small.
+If ffmpeg/ffprobe missing: `winget install Gyan.FFmpeg` then reopen terminal. If browser not found: pass `--browser msedge` or full exe path.
+
 ## Troubleshooting
 
 | problem | fix |
