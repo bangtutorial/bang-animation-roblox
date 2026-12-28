@@ -32,7 +32,14 @@ export function createAvatarKit(engine) {
       if (opts.hand) f = f.replace('#include <map_fragment>', `
         vec4 sampledDiffuseColor = vMapUv.y < uHand ? vec4(uSkin, 1.0)
           : texture2D(map, vec2(vMapUv.x, (vMapUv.y - uHand) / (1.0 - uHand)));
-        diffuseColor *= sampledDiffuseColor;`);
+        diffuseColor *= sampledDiffuseColor;`)
+        .replace('#include <lights_physical_fragment>', `#include <lights_physical_fragment>
+        if (vMapUv.y < uHand) {                                      // the hand shines like the face, not like the sleeve
+          material.specularF90 *= ${SKIN_SHINE}; material.specularColor *= ${SKIN_SHINE}; material.specularColorBlended *= ${SKIN_SHINE};
+          #ifdef USE_SHEEN
+            material.sheenColor = vec3(0.0);
+          #endif
+        }`);
       if (opts.face) {
         f = f.replace('#include <opaque_fragment>', '#include <opaque_fragment>\n  gl_FragColor.a *= (1.0 - 0.45 * uPhase);');
       } else {
@@ -52,6 +59,8 @@ export function createAvatarKit(engine) {
   }
   const solidMat = (hex, rough, coat) =>
     new THREE.MeshPhysicalMaterial({ color: C(hex), roughness: rough, clearcoat: coat, clearcoatRoughness: 0.25 });
+  // The flat front of a head mirrors a big soft light panel as a pale square: skin and face sticker reflect only this much.
+  const SKIN_SHINE = 0.25;
   const clothMat = (src) =>
     new THREE.MeshPhysicalMaterial({ map: engine.texture(src), roughness: 0.62, sheen: 0.15, sheenColor: C('#ffffff') });
 
@@ -64,6 +73,7 @@ export function createAvatarKit(engine) {
     const o = { skin: '#E8B48C', hair: '#4A2E1C', hairStyle: 'messy', scale: 1, seed: 3, ...spec };
     const ch = { name, uPhase: { value: 0 }, mats: [], meshes: [] };
     const skinM = ghostify(solidMat(o.skin, 0.45, 0.25), ch);
+    skinM.specularIntensity = SKIN_SHINE;
     const front = ghostify(clothMat(o.outfit.front), ch);
     const back = ghostify(clothMat(o.outfit.back || o.outfit.sleeve), ch);
     const side = ghostify(clothMat(o.outfit.sleeve), ch);
@@ -94,19 +104,28 @@ export function createAvatarKit(engine) {
     }
     const neck = piv(name + '_neck', [0, 0, 2 * S + 0.004], hips);
     const hs = 1.25 * S, hz = hs / 2, half = hs / 2;
-    part(new RoundedBoxGeometry(hs, hs * 0.97, hs, 5, 0.085), skinM, [0, 0, hz], neck);
-    // face sticker: a plane just in front of the head (-y), showing one cell of the 4x2 sheet
+    const HEAD_R = 0.085;                                 // how round the head's edges are
+    part(new RoundedBoxGeometry(hs, hs * 0.97, hs, 5, HEAD_R), skinM, [0, 0, hz], neck);
+    // face sticker: a thin sheet on the front of the head (-y) that follows its rounded edges, showing one cell of the 4x2 sheet
     const faceTex = engine.texture(o.faces, { unique: true });
     faceTex.repeat.set(0.25, 0.5);
-    const faceM = ghostify(new THREE.MeshStandardMaterial({ map: faceTex, transparent: true, roughness: 0.5, depthWrite: false }), ch, { face: true });
+    const faceM = ghostify(new THREE.MeshPhysicalMaterial({ map: faceTex, transparent: true, roughness: 0.5, specularIntensity: SKIN_SHINE, depthWrite: false }), ch, { face: true });
     faceM.userData.noDepth = true;
     const fw = hs * 0.86, fh = fw / 0.884;               // a sheet cell is 0.884 wide : 1 high
-    const fg = new THREE.BufferGeometry();
-    fg.setAttribute('position', new THREE.Float32BufferAttribute([-fw / 2, 0, -fh / 2, fw / 2, 0, -fh / 2, fw / 2, 0, fh / 2, -fw / 2, 0, fh / 2], 3));
-    fg.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2));
-    fg.setAttribute('normal', new THREE.Float32BufferAttribute([0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0], 3));
-    fg.setIndex([0, 1, 2, 0, 2, 3]);
-    const face = part(fg, faceM, [0, (-hs * 0.97) / 2 - 0.0025, hz - 0.01], neck, false);
+    const fg = new THREE.PlaneGeometry(fw, fh, 32, 32), fp = fg.attributes.position, fn = fg.attributes.normal;
+    const drop = -0.01, gap = 0.0025, flat = half - HEAD_R;                   // flat: half the flat part of the head's front
+    for (let i = 0; i < fp.count; i++) {
+      const x = fp.getX(i), z0 = fp.getY(i) + drop;
+      const z = z0 < -flat ? -flat + (z0 + flat) * 0.76 : z0;                 // keeps a wide open mouth off the underside of the chin
+      let dx = Math.sign(x) * Math.max(0, Math.abs(x) - flat), dz = Math.sign(z) * Math.max(0, Math.abs(z) - flat);
+      const d = Math.hypot(dx, dz), k = d > HEAD_R ? HEAD_R / d : 1;          // never wider than the head itself
+      dx *= k; dz *= k;
+      const out = Math.sqrt(Math.max(0, HEAD_R * HEAD_R - dx * dx - dz * dz)), n = [dx / HEAD_R, -out / HEAD_R, dz / HEAD_R];
+      fp.setXYZ(i, Math.min(flat, Math.abs(x)) * Math.sign(x) + dx + n[0] * gap, HEAD_R - out + (1 + n[1]) * gap,
+        Math.min(flat, Math.abs(z)) * Math.sign(z) + dz + n[2] * gap - drop);
+      fn.setXYZ(i, ...n);
+    }
+    const face = part(fg, faceM, [0, (-hs * 0.97) / 2 - gap, hz + drop], neck, false);
     face.receiveShadow = false;
     face.userData.noShadow = true;
     const hairColor = typeof o.hair === 'object' ? o.hair.color || '#4A2E1C' : o.hair;

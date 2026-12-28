@@ -33,7 +33,7 @@ export function createCinematic(E, o = {}) {
   let bokeh = null;
   if (V.dof > 0) {
     bokeh = new BokehPass(scene, E.camera, { focus, aperture: V.aperture * V.dof, maxblur: V.maxblur });
-    composer.insertPass(bokeh, outIdx());
+    composer.insertPass(E.solidOnly ? E.solidOnly(bokeh) : bokeh, outIdx());
     // like a real lens: a close focus blurs the background a lot, a far focus (wide shots) hardly at all
     E.afterFrame(() => {
       bokeh.uniforms.focus.value = focus;

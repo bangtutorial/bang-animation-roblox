@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.8.1 — 2026-12-29
+
+**No pale box around the faces.** The face sticker is mostly see-through, but the ambient shading and the depth of field
+counted it as a solid board, which left a lighter rectangle around every head, hardest to miss in close-ups. See-through
+layers that write no depth are now left out of both passes (`E.solidOnly(pass)`).
+
+**The sticker follows the rounded head.** It was a flat plane, so seen from the side its edges floated off the cheeks and
+from below the mouth washed out. A wide open mouth stays above the chin. Crow's feet stay inside the sheet and are no longer cut off. Skin and face reflect less
+of the big soft light panels, which drew a second, softer square on the forehead; hands match the face.
+
 ## 1.8.0 — 2026-12-29
 
 **Signs show their whole text.** `CT.sign()` always placed the text low, under the space for a pictogram, and sized it by

@@ -135,7 +135,23 @@ export function createEngine(o = {}) {
   const gtao = new GTAOPass(scene, camera, W, H);
   gtao.updateGtaoMaterial({ radius: L.aor, distanceExponent: 1, thickness: 1, scale: 1, samples: 16 });
   gtao.blendIntensity = L.ao;
-  composer.addPass(gtao);
+  // See-through layers that write no depth (face stickers, clouds, glows) are not solid. The passes that draw the scene
+  // again for its shape (this one, the depth of field) would count their empty parts too: a pale box around every face.
+  // An avatar's own body stays in while it is see-through (the phase effect).
+  const seeThrough = (m) => m.transparent && !m.depthWrite && (!m.userData.avatar || m.userData.noDepth);
+  function solidOnly(pass) {
+    const render = pass.render.bind(pass);
+    pass.render = (...a) => {
+      const off = [];
+      scene.traverseVisible((o) => {
+        if (o.isMesh && o.layers.mask && [].concat(o.material).every(seeThrough)) { off.push([o, o.layers.mask]); o.layers.mask = 0; }
+      });
+      render(...a);
+      for (const [o, mask] of off) o.layers.mask = mask;
+    };
+    return pass;
+  }
+  composer.addPass(solidOnly(gtao));
   composer.addPass(new OutputPass());
   composer.addPass(new ShaderPass({            // saturation + contrast in display space ("AgX Punchy")
     uniforms: { tDiffuse: { value: null }, sat: { value: L.sat }, con: { value: L.con } },
@@ -284,5 +300,5 @@ export function createEngine(o = {}) {
     window.mp = { setFrame: (f) => { cur = f; draw(); }, exportFrames, saveStill, ready, L, renderNow, glInfo, ...(opts.extra || {}) };
   }
 
-  return { THREE, W, H, FPS, L, renderer, scene, SET, camera, composer, texture, lights, aim, renderNow, overlay, setBlur, afterFrame, start, ready };
+  return { THREE, W, H, FPS, L, renderer, scene, SET, camera, composer, texture, lights, aim, renderNow, overlay, setBlur, afterFrame, solidOnly, start, ready };
 }

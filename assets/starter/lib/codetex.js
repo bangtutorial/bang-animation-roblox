@@ -298,7 +298,7 @@ export function faceSheet({ ink = '#141414', mouth = '#4A1020', tongue = '#FF6F8
       fill(x, 'rgba(120,60,30,0.55)', (p) => p.arc(0.5 + sx * (0.3 + dx), 0.8 + dy, 0.011, 0, 7));
     if (wrinkles) {
       for (const sx of [-1, 1]) {
-        const ex = 0.5 + sx * (0.31 + eyeGap) + sx * 0.14;
+        const ex = 0.5 + sx * Math.min(0.43, 0.42 + eyeGap);          // inside the sheet, or the lines are cut off
         stroke(x, 'rgba(20,20,20,0.55)', L * 0.45, (p) => { p.moveTo(ex, 0.6); p.lineTo(ex + sx * 0.05, 0.57); p.moveTo(ex, 0.64); p.lineTo(ex + sx * 0.05, 0.66); });
         stroke(x, 'rgba(20,20,20,0.45)', L * 0.45, (p) => { p.moveTo(0.5 + sx * 0.2, 0.82); p.quadraticCurveTo(0.5 + sx * 0.23, 0.9, 0.5 + sx * 0.2, 0.97); });
       }

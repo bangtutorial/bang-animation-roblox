@@ -10,7 +10,7 @@ One stud `S = 0.25 m`. Every character uses the same parts; only `scale`, colour
 | torso | 2 x 1 x 2 | on the hips |
 | arms (L, R) | 0.8 x 0.8 x 2 | shoulder at z = 3.5S, hangs down; bottom 20% of the arm texture is the hand (skin) |
 | head | 1.25 cube, rounded (bevel 0.085) | neck on top of the torso |
-| face | sticker plane on the head front, one cell of a 4x2 sheet | moves with the neck |
+| face | thin sticker that follows the rounded head front, one cell of a 4x2 sheet | moves with the neck |
 
 `root` is between the feet on the floor. Height at scale 1 = 1.31 m; Max (a kid) uses 0.92, adults 1.1-1.2.
 
