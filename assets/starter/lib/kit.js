@@ -4,6 +4,9 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 
 const C = (hex) => new THREE.Color(hex);
 
+// A material that really glows. emissiveIntensity alone says nothing: three.js sets it to 1 on every standard material.
+export const glows = (m) => !!m.emissive && m.emissive.getHex() !== 0 && m.emissiveIntensity > 0.3;
+
 // Box face order in BoxGeometry / RoundedBoxGeometry: +X, -X, +Y (back), -Y (front), +Z (top), -Z (bottom).
 export function boxGeo(w, d, h, bevel = 0, segs = 3) {
   return bevel > 0 ? new RoundedBoxGeometry(w, d, h, segs, bevel) : new THREE.BoxGeometry(w, d, h);
@@ -81,7 +84,7 @@ export function createKit(engine) {
     mesh.name = name;
     mesh.position.set(...loc);
     mesh.rotation.order = 'ZYX';
-    mesh.castShadow = cast && !m.emissiveIntensity;
+    mesh.castShadow = cast && !glows(m);
     mesh.receiveShadow = true;
     engine.SET.add(mesh);
     objects[name] = mesh;

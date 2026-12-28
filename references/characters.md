@@ -170,6 +170,7 @@ Every function returns a `<canvas>`; pass it where a texture is expected. All ar
 | `woodPlanks` | floors, ceilings, tables | `light`, `dark`, `gap`, `rows` |
 | `quilt` | bed covers | `blue`, `yellow`, `cream`, `n` |
 | `bricks` | basement, outside walls | `brick`, `mortar`, `rows`, `cols` |
+| `board` | a shop sign, banner or label in the proportions of its board, text centred and fitted | `text` (`\n` = new line), `[width, height]` in metres, `{ bg, ink, number }` |
 | `sign` | a town rule poster: number badge, pictogram (crossed out or not), 1-3 lines | `number`, `text`, `icon` (`walk`, `run`, `talk`, `sleep`, `eye`, `none`), `ban` |
 | `subscribeButton` | end-card button (transparent) | `label`, `color` |
 

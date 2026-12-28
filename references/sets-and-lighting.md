@@ -16,6 +16,8 @@ const lamp = mat('lamp', { color: '#FFE8A3', rough: 0.6, emit: 1.5 });     // gl
 box('table_top', [1.25, 0.85, 0.06], [0.9, 1.25, 0.74], wood, 0.015);      // name, [w, d, h], centre, mat, bevel
 ```
 
+- Blocks, houses and props cast shadows; anything that glows does not. Pass `false` as the last argument of `box()` for
+  floors, roads and other flat ground.
 - Everything is a box. Bevel 0.01-0.05 m on furniture (rounded toy edges catch light), 0 on walls and floors.
 - Textured blocks use box projection, so a 1 m shelf and a 5 m wall show the same plank or tile size.
 - Props worth having: bed (frame, mattress, blanket, pillow, headboard), desk, chair, table, counter + cabinets, fridge,
@@ -45,7 +47,8 @@ const h = B.house({ at: [x, y, 0], rot: 0, w: 3.6, d: 3.2, floors: 2, base: 0.25
   pitch: 0.6, overhang: 0.28, roofLook: 'shingles' | 'tiles' | 'plain', roofColor: '#5B6B7A', snow: false,
   door: { x, color, glass } | false, steps, porch: true | { depth, w, roof, rail },
   windows: { x: [offsets] | count, shutters, box }, sideWindows: true, lit: true | false | material,
-  chimney: true | { x, y, color }, shopfront: { color }, awning: { colors, depth }, sign: canvas, signW, signH });
+  chimney: true | { x, y, color }, shopfront: { color }, awning: { colors, depth },
+  sign: 'CAFE' | { text: 'TOY\nSHOP', bg: '#D7263D', ink: '#FFFFFF' } | canvas, signW: 2.4, signH: 0.6 });
 h.userData.door;          // doorstep in set coordinates (for actors)
 B.smoke(h.userData.chimneyTop);   // returns update(f): call it in setFrame
 ```
@@ -55,6 +58,11 @@ Props, each with `snow: true` where it makes sense: `tree({ kind: 'round' | 'pin
 `snowman`, `pot`. `dress({ area, items: { bush: 8, mailbox: 3, pine: 5, ... }, seed, avoid, snow })` scatters them
 without overlaps. For lit windows that switch off by day, pass your own emissive material as `lit` and change its
 `emissiveIntensity` in your day / night function (or use `B.windowLit`).
+
+**Signs.** Give the house a text and the sign is drawn in the board's own proportions, with the letters centred and as
+large as they fit. For a free-standing board use `panel('banner', CT.board('SCIENCE FAIR', [3.8, 1.2], { bg, ink }), [3.8, 1.2],
+[x, y, z])`: the same size twice, so nothing is stretched. `CT.sign()` is for rule posters with a pictogram (2:3 upright).
+Look at one still per sign: every word complete, nothing touching the frame.
 
 `street.js` in the starter shows every option on one street (`?snow=1` for winter). Pick from it; do not reuse its
 row of houses as is.
@@ -89,6 +97,36 @@ sky.setTime(day ? 'day' : 'night');   // 'day' | 'dusk' | 'night' | 'overcast', 
   with `setTime`. Rooms seen through a window show the same sky.
 - Low cameras looking up and wide shots show the most sky: check one still per such shot for at least one cloud.
 
+## Optional effects (`lib/effects.js`)
+
+Five extras for outdoor sets. **None is on by default and none is a look to add to every film.** Use one when the story
+or the user asks for it: a pond because something happens at the pond, moss because the house is abandoned, a cold mood
+because the storm arrives. `park.js` in the starter shows all of them in one place (`?fx=none` = the same set without).
+
+```js
+import { createEffects, blob } from './lib/effects.js';
+const SUN = [-0.6, -0.75, 1];                                 // towards the sun: front left, about 45 degrees high
+E.lights.sun({ from: SUN, size: 20 });                        // shadows fall away from the sun you see
+const sky = createSky(E, { time: 'day', sun: { dir: SUN } });
+const FX = createEffects(E, { sky });                         // after the set, before createCinematic
+const pond = blob([0, -3], [4, 2.4], 7);                      // an organic outline, with pond.inside(x, y, scale)
+FX.water({ outline: pond.points });
+FX.grass({ areas: [[-12, -9, 12, 6]], skip: (x, y) => pond.inside(x, y, 1.05) || onPath(x, y) });
+```
+
+| call | what it adds | notes |
+|---|---|---|
+| `FX.grass`, `FX.flowers`, `FX.forest` | thousands of blades, flowers and distant trees that sway in the wind | instancing: one draw call each. `skip(x, y)` keeps them off paths, houses, water and the actors' marks; `colors` from the story's palette. `forest({ areas, hills, count })` fills the space behind a town |
+| `FX.copies(geo, mat, list)` | the same for any prop: bricks, books, candles, stones | `mergeParts()` joins several small shapes into one first |
+| `FX.water`, `FX.puddles` | a pond, canal or wet street that mirrors people, houses and sky | planar reflection. All water lies at one height (`waterZ`, 0.03). `ripple: 0` is a mirror. Costs about one more pass, only while water is in view |
+| `FX.weather(target, { amount, moss })` | uneven colour, rain streaks, splashed dirt, moss on roofs and at the foot of walls | on the buildings you name, nothing else. 0.3 lived in, 0.8 old, 1 a ruin. A cheerful toy town stays clean |
+| `FX.grade(mood)` | a colour mood per scene: `'cheerful'`, `'golden'`, `'tense'`, `'flushed'`, or your own `{ temp, sh, hi, sat, con, vig }` | a function of the frame changes it on a cut: `FX.grade((f) => f < 900 ? 'cheerful' : 'tense')`. Warm moods leave the blue sky blue |
+
+- Set the sun with `from` in front of the houses (negative y). A sun behind them puts the whole street in their shadow.
+- Reflections show the underside of what stands near the bank: check one still per water shot.
+- `?fx=none` or `?fx=water,plants` in the URL, or `FX.set('grade', false)`, compares with and without.
+- Measured on an RTX 3070 Ti in a scene with 32,000 blades, 2,400 trees and a pond: 9 ms per frame without, 14 ms with all.
+
 ## Toy-realism layer (`lib/cinematic.js`)
 
 Every scene uses it: the last line before `E.start()` is `createCinematic(E, { sky })` (indoor scenes without a sky:
@@ -102,8 +140,9 @@ Every scene uses it: the last line before `E.start()` is `createCinematic(E, { s
 | toy plastic | avatar materials (tagged `userData.avatar` by `lib/avatar.js`) get a glossier finish | `?plastic=0.42` |
 | haze | distance fog in the horizon colour, outdoor scenes only, thinner by day | `?fog=0.005` |
 
-`?look=flat` turns the whole layer off, to compare. **No bloom and no colour grading**: both were tried on a film and
-rejected (bloom made windows and bright rooms glare, a grade changes the look of every scene). Keep the light recipe
+`?look=flat` turns the whole layer off, to compare. **No bloom, and no colour grading by default**: both were tried on a
+film and rejected (bloom made windows and bright rooms glare, a grade changes the look of every scene). A mood for single
+scenes is an option, `FX.grade()` above. Keep the light recipe
 above as the base and let this layer add depth and material, not colour.
 
 - It follows `sky.setTime()`: day / night switches change the reflections and the haze colour too.
@@ -133,7 +172,7 @@ Tuning: every value can be overridden in the URL (`?exp=0.6&sat=1.3&ceil=5&bounc
 write the chosen values back into the scene. Measured against the Blender render of the same shot (mean RGB of walls,
 floors and ceilings), this recipe lands within about 5-10%. Ceilings come out slightly warmer than Blender's grey-blue.
 
-Outdoor sets: raise the hemisphere to 0.9 with a green-brown ground colour, sun 3.0, drop the ceiling and bounce panels,
+Outdoor sets: raise the hemisphere to 0.9 with a green-brown ground colour, sun 3.0 with `from` (see Optional effects), drop the ceiling and bounce panels,
 add a large ground plane and a sky from `lib/sky.js` (never a flat colour); fog (`scene.fog`) for depth.
 
 ## Look rules

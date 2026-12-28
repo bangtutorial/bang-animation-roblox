@@ -6,7 +6,7 @@
 
 **An agent skill for narrated 3D kids' shorts with blocky avatar characters: written, built, previewed and rendered in three.js.**
 
-[![Version](https://img.shields.io/badge/version-1.7.1-2f6fd6?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.8.0-2f6fd6?style=flat-square)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-3fa34d?style=flat-square)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-1c2a4a?style=flat-square)](#install)
 [![three.js](https://img.shields.io/badge/three.js-r187-000000?style=flat-square)](https://threejs.org)
@@ -84,6 +84,13 @@ faces, outfits and heights, all drawn in code.
 `street.js`, the catalogue of `lib/buildings.js`: every roof type, porches, a shop, chimney smoke and street props,
 in summer and with `?snow=1`.
 
+### Optional effects
+
+<img src="docs/effects.jpg" alt="The same park without and with the optional effects, three shots" width="100%">
+
+`park.js`, the same set without and with `lib/effects.js`: a pond that mirrors the people and the houses, grass, flowers and
+a forest, one weathered house next to a clean one, and a colour mood per shot. All in code, all off unless a story needs them.
+
 ### The preview player
 
 <p align="center"><img src="docs/player.jpg" alt="The HTML preview player with chapters" width="520"></p>
@@ -153,16 +160,16 @@ SKILL.md                       workflow, free vs optional parts, hard rules (rea
 references/
   script.md                    story formats, synopsis and voice-over hand-off, original examples
   characters.md                avatar, hair parts, face options, outfits, extras, the optional image route
-  sets-and-lighting.md         set coordinates, buildings and street dressing, rooms, the light recipe
+  sets-and-lighting.md         set coordinates, buildings and street dressing, signs, optional effects, rooms, the light recipe
   animation.md                 timing on the narration, actors, poses, walks, crowds, camera, rhythm
   sound.md                     kid-voice pitch, synthesized effects, your music, the mix
   render.md                    preview player, GPU/CPU render, captions, troubleshooting
 assets/starter/                the three.js project to copy into a film folder
   player.html · index.html     preview player · scene page for stills and export
   scene.js                     worked example, shot S01
-  town.js · street.js          town-rule demo · buildings catalogue
+  town.js · street.js · park.js   town-rule demo · buildings catalogue · optional effects
   lineup.js                    cast check
-  lib/                         engine, kit, buildings, sky, cinematic, creature, avatar, crowd, anim, codetex, captions, player, three.js r187
+  lib/                         engine, kit, buildings, sky, cinematic, effects, creature, avatar, crowd, anim, codetex, captions, player, three.js r187
 assets/scripts/                word timings, SFX synth, soundtrack mixer, render, encoders, captions
 docs/                          README images
 ```

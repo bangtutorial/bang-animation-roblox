@@ -100,15 +100,18 @@ export function createEngine(o = {}) {
       scene.add(l);
       return l;
     },
-    sun({ target = [0, 1.5, 1.2], euler = [55, 15, -25], intensity = 2.6, color = [1.0, 0.95, 0.86], size = 6, mapSize = 4096 } = {}) {
+    // from: the direction TO the sun in set coordinates, e.g. [-0.6, -0.7, 1] = front left, high. Give the same vector to
+    // createSky({ sun: { dir } }) and the shadows fall away from the sun you see. Without it, euler turns the light.
+    sun({ target = [0, 1.5, 1.2], from = null, euler = [55, 15, -25], intensity = 2.6, color = [1.0, 0.95, 0.86], size = 6, mapSize = 4096 } = {}) {
       const l = new THREE.DirectionalLight(new THREE.Color(...color), num('sun', intensity));
       const dB = new THREE.Vector3(0, 0, -1).applyEuler(new THREE.Euler(deg(euler[0]), deg(euler[1]), deg(euler[2]), 'ZYX'));
-      const tgt = b2t(...target);
-      l.position.copy(tgt).addScaledVector(b2t(dB.x, dB.y, dB.z), -14);
+      const tgt = b2t(...target), dist = Math.max(14, size * 1.5);          // far enough back for the houses of a big set
+      if (from) l.position.copy(tgt).addScaledVector(b2t(...from).normalize(), dist);
+      else l.position.copy(tgt).addScaledVector(b2t(dB.x, dB.y, dB.z), -dist);
       l.target.position.copy(tgt);
       l.castShadow = true;
       l.shadow.mapSize.set(mapSize, mapSize);
-      Object.assign(l.shadow.camera, { left: -size, right: size, top: size, bottom: -size, near: 1, far: 30 });
+      Object.assign(l.shadow.camera, { left: -size, right: size, top: size, bottom: -size, near: 1, far: dist * 2 + 2 });
       l.shadow.bias = -0.0003;
       l.shadow.normalBias = 0.02;
       scene.add(l, l.target);

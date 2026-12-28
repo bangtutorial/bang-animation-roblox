@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.8.0 — 2026-12-29
+
+**Signs show their whole text.** `CT.sign()` always placed the text low, under the space for a pictogram, and sized it by
+the width only, so shop signs and banners lost the lower half of their letters. Text without a pictogram is now centred on
+the board by the real height of the capitals and fitted to its width and height. New `CT.board(text, [w, h])` draws a sign in
+the board's own proportions, and houses take `sign: 'CAFE'` or `sign: { text, bg, ink }`.
+
+**Houses, trees and blocks cast shadows.** The check for glowing materials was true for every material (three.js sets
+`emissiveIntensity` to 1), so `B.house()`, the street props and `box()` never cast one. `lights.sun()` takes `from`, the
+direction towards the sun, which can be shared with the sun in the sky; its shadow range grows with `size`.
+
+**Optional effects, off unless called** (`lib/effects.js`, demo `park.js`): instanced grass, flowers, forests and any other
+copies; ponds and puddles with planar reflections; weathering with streaks and moss on the buildings you name; a colour
+mood per scene that leaves the blue sky blue. Films that do not call them look as before, apart from the shadows.
+
 ## 1.7.1 — 2026-12-22
 
 **Two-line captions sit close together in the MP4, as in the preview.** The burned-in line break used the font's full

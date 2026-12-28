@@ -5,7 +5,7 @@ license: MIT
 metadata:
   author: Bang Tutorial
   author_url: https://youtube.com/bangtutorial
-  version: "1.7.1"
+  version: "1.8.0"
   updated: "2026-12-19"
 ---
 
@@ -94,8 +94,14 @@ connector; never wait on a connector.
 11. **Toy-realism look by default**: every scene ends with `createCinematic(E, { sky })` just before `E.start()`:
     depth of field focused on what the camera aims at (strong in close-ups, almost none in wide shots), reflections of
     the sky, relief (normal maps) from the tiled code textures, glossier toy-plastic avatars, and haze outdoors. **No
-    bloom and no colour grading**: both were tried and rejected. `?look=flat` in the URL compares without the layer
+    bloom, and no colour grading by default**: both were tried and rejected. `?look=flat` in the URL compares without the layer
     (`references/sets-and-lighting.md`).
+
+12. **Extra effects only when the story or the user asks** (`lib/effects.js`): grass, flowers and forests by instancing, water
+    that mirrors the set, stains and moss on one old building, a colour mood per scene. Nothing is on by default. Take the
+    colours and amounts from the story, never from the demo (`references/sets-and-lighting.md`).
+13. **Every sign is read before the preview**: use `CT.board(text, [w, h])` or the house option `sign: { text, bg, ink }`, so the
+    text is centred and fits its board. Check one still per sign.
 
 ## Files
 
@@ -105,6 +111,8 @@ assets/starter/            copy this folder into the project as three/
   index.html               the scene page for editing and stills (?f=45, ?scene=s02.js); render.py uses ?export=all
   scene.js                 worked example: Max Phase Through, shot S01 (house cut-away, fall through the floors)
   street.js                catalogue of lib/buildings.js: every roof type, porches, a shop, chimney smoke, props (?snow=1)
+  park.js                  demo of the optional effects: pond with reflections, grass, flowers, forest, one weathered house,
+                           a colour mood per shot (?fx=none = without them)
   town.js                  12 s demo of the town-rule visual grammar: aerial, rule poster, whip pan, tracking run,
                            crowd turning and jumping, close-up, cheer, end card
   lineup.js                cast check: every character side by side, turning (landscape)
@@ -120,7 +128,9 @@ assets/starter/            copy this folder into the project as three/
                            street props (trees, bushes, fences, mailboxes, lamps, cars, benches, snowmen) + dress() scatter
   lib/sky.js               sky dome with day / dusk / night / overcast palettes, drifting puffy clouds, stars, moon or sun
   lib/cinematic.js         toy-realism layer: depth of field on the aim target, sky reflections, code-texture relief,
-                           toy-plastic avatars, outdoor haze (no bloom, no colour grading); ?look=flat turns it off
+                           toy-plastic avatars, outdoor haze (no bloom, no grade); ?look=flat turns it off
+  lib/effects.js           optional extras, off unless called: instanced plants and copies, planar reflections, weathering,
+                           colour moods, blob() outlines
   lib/creature.js          sculpted non-human characters from parts: skull, muzzle, nose, hinged jaw (cavity, tongue,
                            teeth/fangs), cheeks, 1-3 eyes in sockets (round/slit, glow) with lids and brow ridges, horns,
                            ears, crest, spikes, tail, claws; real fur (shells) or smooth skin; 8 expressions; face/palm points
@@ -130,7 +140,7 @@ assets/starter/            copy this folder into the project as three/
   lib/crowd.js             extras: random cheap outfits, idle sway, react('look' | 'jump' | 'cheer'), clearPath()
   lib/codetex.js           code-drawn textures: hoodie, t-shirt, sleeve, jeans+sneakers, face sheet (eyes, brows, lashes, freckles,
                            blush, glasses, moustache, wrinkles), wallpaper, tiles, wood, quilt,
-                           bricks, rule poster (sign), subscribe button
+                           bricks, shop signs and banners (board), rule poster (sign), subscribe button
   lib/three/               three.js r187 (MIT) + the addons used; works offline
 assets/scripts/
   word_times.py            narration -> word timings (openai-whisper)

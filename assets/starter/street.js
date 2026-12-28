@@ -29,7 +29,7 @@ const H = [
             chimney: { x: 0.8, y: 0.4 }, steps: 2, snow }),
   B.house({ at: [1.6, Y, 0], w: 4.2, d: 3.0, floors: 1, walls: 'plain', wall: '#F2D9A0', roof: 'flat', base: 0.1,
             shopfront: { color: '#2F3440' }, awning: { colors: ['#2F8F6B', '#F4F1EA'] },
-            sign: CT.sign({ number: '', text: 'BAKERY', icon: 'none', bg: '#FFF0C8', ink: '#5A2E12' }), signW: 2.2, signH: 0.6, snow }),
+            sign: { text: 'BAKERY', bg: '#FFF0C8', ink: '#5A2E12' }, signW: 2.2, signH: 0.6, snow }),
   B.house({ at: [6.6, Y, 0], w: 3.4, d: 3.2, floors: 1, walls: 'stucco', wall: '#E7B7C8', roof: 'shed', pitch: 0.8,
             roofLook: 'plain', roofColor: '#6B6F78', door: { x: 0.6, color: '#2F6FB0', glass: true }, windows: { x: [-0.8] }, snow }),
   B.house({ at: [11.4, Y, 0], w: 3.6, d: 3.4, floors: 2, walls: 'plain', wall: '#F4EDE0', roof: 'gable', ridge: 'x', pitch: 0.7,

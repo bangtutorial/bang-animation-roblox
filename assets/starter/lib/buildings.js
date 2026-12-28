@@ -9,7 +9,7 @@
 //   B.tree({ at: [6, 6, 0], kind: 'pine', snow: true });  B.fence({ from: [1, 3.6], to: [5, 3.6] });
 //   B.dress({ area: [-12, 3.8, 14, 4.2], items: { bush: 8, mailbox: 3 }, seed: 4, avoid: [[3, 3.9, 1]] });
 import * as THREE from 'three';
-import { boxGeo, projBoxGeo } from './kit.js';
+import { boxGeo, projBoxGeo, glows } from './kit.js';
 import * as CT from './codetex.js';
 
 const PI = Math.PI;
@@ -59,7 +59,7 @@ export function createBuildings(E) {
     return g;
   }
   function finish(g) {
-    g.traverse((o) => { if (o.isMesh) { o.castShadow = !(o.material.emissiveIntensity > 0.3); o.receiveShadow = true; } });
+    g.traverse((o) => { if (o.isMesh) { o.castShadow = !glows(o.material); o.receiveShadow = true; } });
     return g;
   }
   // triangular prism (attic / gable ends) under a ridge roof: span S, height H, length L, ridge along 'x' or 'y'
@@ -104,7 +104,7 @@ export function createBuildings(E) {
   //   windows { x: [offsets] | count, w, h, shutters (colour) | null, box (flower box colour) | null } | false
   //   sideWindows true, lit true (warm glow) | false | a material, attic (round attic window in a street gable)
   //   chimney true | { x, y, color }, shopfront { color, h } (big glass front on the ground floor)
-  //   awning { colors: [a, b], depth } , sign canvas (panel over the door or awning), signW, signH
+  //   awning { colors: [a, b], depth } , sign 'CAFE' | { text, bg, ink } | a canvas (panel over the door or awning), signW, signH
   function house(o = {}) {
     const p = { at: [0, 0, 0], rot: 0, w: 3.6, d: 3.2, floors: 1, floorH: 2.3, base: 0.25, baseColor: '#9C968C',
                 walls: 'plain', wall: '#E9D6B4', trim: '#F4F1EA', roof: 'gable', ridge: 'x', pitch: 0.6, overhang: 0.28,
@@ -228,7 +228,8 @@ export function createBuildings(E) {
           plain(aw.colors[k % aw.colors.length], 0.7), 0.005, [-a, 0, 0]);
     }
     if (p.sign) {
-      const sw = p.signW || w * 0.7, shh = p.signH || 0.55, t = E.texture(p.sign);
+      const sw = p.signW || w * 0.7, shh = p.signH || 0.55, 
+        t = E.texture(typeof p.sign === 'string' ? CT.board(p.sign, [sw, shh]) : p.sign.text ? CT.board(p.sign.text, [sw, shh], p.sign) : p.sign);
       const sm = new T.MeshStandardMaterial({ map: t, roughness: 0.7, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.3 });
       const pg = new T.PlaneGeometry(sw, shh); pg.rotateX(PI / 2);
       const sgn = new T.Mesh(pg, sm); sgn.position.set(0, fy - 0.08, base + (p.shopfront ? (p.shopfront.h || 1.7) + 1.15 : 2.35)); g.add(sgn);

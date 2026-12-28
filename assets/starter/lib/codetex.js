@@ -479,21 +479,44 @@ export function roofTiles({ color = '#C4622D', rows = 10, cols = 9, size = 1024,
 }
 
 // ---------------------------------------------------------------- signs and screen graphics
+const SIGN_FONT = (fs) => `900 ${fs}px Impact, "Arial Black", sans-serif`, LEAD = 1.12;
+// The largest font size (up to max) at which the lines fit into w x h.
+function fitText(x, lines, w, h, max) {
+  let fs = Math.min(max, h / ((lines.length - 1) * LEAD + 0.8));
+  x.font = SIGN_FONT(fs);
+  const wide = Math.max(1, ...lines.map((l) => x.measureText(l).width));
+  return wide > w ? (fs * w) / wide : fs;
+}
+// Lines centred on (cx, cy) by the real height of the capitals, not by the font's line box.
+function textBlock(x, lines, cx, cy, fs, color) {
+  x.fillStyle = color; x.font = SIGN_FONT(fs); x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  const cap = x.measureText('H').actualBoundingBoxAscent || fs * 0.79, y0 = cy + cap / 2 - ((lines.length - 1) * fs * LEAD) / 2;
+  lines.forEach((l, i) => x.fillText(l, cx, y0 + i * fs * LEAD));
+}
+// A shop sign, banner or label for a board of [width, height] metres: the canvas gets the board's proportions, so the
+// letters are never stretched, and the text fills the board, centred. text: '\n' starts a new line.
+export function board(text, [bw, bh], o = {}) {
+  const k = (o.res ?? 1024) / Math.max(bw, bh);
+  return sign({ number: '', icon: 'none', ...o, text, w: Math.max(96, Math.round(bw * k)), h: Math.max(96, Math.round(bh * k)) });
+}
+
 // A rule poster for the town: a number badge, a pictogram (optionally crossed out) and 1-3 lines of text.
 // icon: 'walk' | 'run' | 'talk' | 'sleep' | 'eye' | 'none';  ban: draw the red circle-and-slash over the icon.
+// Without an icon the text is centred on the whole board. For a board of another shape use board() above.
 export function sign({ number = '1', text = 'NO RUNNING', icon = 'run', ban = true, bg = '#FFF6DF', ink = '#1E1E24',
   accent = '#E03A3A', w = 512, h = 768, seed = 41 } = {}) {
   const [c, x] = mk(w, h);
   x.fillStyle = bg; x.fillRect(0, 0, w, h);
   const r = rng(seed);
   for (let i = 0; i < 6; i++) band(x, 0, r() * h, 0, r() * h + h * 0.1, w, h, 'rgba(120,90,40,0.05)');   // old paper
-  stroke(x, ink, w * 0.035, (p) => p.rect(w * 0.04, w * 0.04, w * 0.92, h - w * 0.08));
+  const m = Math.min(w, h), edge = m * 0.04, pad = m * 0.115, hasIcon = icon !== 'none', wide = w > h;       // m: the short side
+  stroke(x, ink, m * 0.035, (p) => p.rect(edge, edge, w - 2 * edge, h - 2 * edge));
   if (number) {                                                           // number badge, top left
-    fill(x, accent, (p) => p.arc(w * 0.2, w * 0.2, w * 0.12, 0, 7));
-    x.fillStyle = '#FFFFFF'; x.font = `900 ${Math.round(w * 0.15)}px Impact, "Arial Black", sans-serif`;
-    x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(String(number), w * 0.2, w * 0.21);
+    const k = wide && !hasIcon ? 1.7 : 1, bx = m * 0.2 * (k > 1 ? 1.55 : 1), by = k > 1 ? h / 2 : m * 0.2;        // a wide board: bigger, at the left
+    fill(x, accent, (p) => p.arc(bx, by, m * 0.12 * k, 0, 7));
+    textBlock(x, [String(number)], bx, by, m * 0.15 * k, '#FFFFFF');
   }
-  const cx = w / 2, cy = h * 0.42, R = w * 0.28;
+  const cx = w / 2, cy = h * 0.42, R = Math.min(w * 0.28, h * 0.19);
   x.save(); x.translate(cx, cy); x.lineCap = 'round'; x.lineJoin = 'round';
   const fig = (pose) => {                                                 // a pictogram person, stick style
     x.strokeStyle = ink; x.fillStyle = ink; x.lineWidth = R * 0.16;
@@ -523,9 +546,14 @@ export function sign({ number = '1', text = 'NO RUNNING', icon = 'run', ban = tr
   }
   x.restore();
   const lines = String(text).toUpperCase().split('\n');
-  const fs = Math.round(w * (lines.length > 2 ? 0.105 : 0.13));
-  x.fillStyle = ink; x.font = `900 ${fs}px Impact, "Arial Black", sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
-  lines.forEach((ln, i) => x.fillText(ln, w / 2, h * 0.76 + (i - (lines.length - 1) / 2) * fs * 1.08, w * 0.86));
+  // the free area: under the icon, or the whole board (beside or below the number badge)
+  let x0 = pad, x1 = w - pad, y0 = hasIcon ? cy + R * 1.15 : pad;
+  const y1 = h - pad;
+  if (number && !hasIcon) { if (wide) x0 = m * 0.62; else y0 = m * 0.38; }
+  const fs = fitText(x, lines, (x1 - x0) * 0.94, (y1 - y0) * (hasIcon ? 1 : 0.88), hasIcon ? w * (lines.length > 2 ? 0.105 : 0.13) : m * 0.62);
+  const half = (((lines.length - 1) * LEAD + 0.8) * fs) / 2;
+  const ty = hasIcon ? Math.min(Math.max(h * 0.76, y0 + half), y1 - half) : (y0 + y1) / 2;
+  textBlock(x, lines, (x0 + x1) / 2, ty, fs, ink);
   grain(x, w, h, 6, seed);
   return c;
 }

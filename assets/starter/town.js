@@ -28,7 +28,7 @@ B.house({ at: [-6.5, 8, 0], floors: 2, walls: 'brick', wall: '#B5654A', roof: 'g
 B.house({ at: [-2.2, 8.5, 0], floors: 1, walls: 'siding', wall: '#F4E1C1', roof: 'gable', ridge: 'y', pitch: 1.0, roofColor: '#B6452C',
           door: { x: 0.7, color: '#2F6FB0' }, windows: { x: [-0.8] }, porch: { depth: 1.0, w: 1.8 } });
 B.house({ at: [2.2, 8.2, 0], floors: 2, walls: 'plain', wall: '#F2C14E', roof: 'flat', base: 0.1, shopfront: {},
-          awning: { colors: ['#D7263D', '#FFFFFF'] }, sign: CT.sign({ number: '', text: 'CAFE', icon: 'none', bg: '#FFF6DF', ink: '#5A2E12' }),
+          awning: { colors: ['#D7263D', '#FFFFFF'] }, sign: { text: 'CAFE', bg: '#FFF6DF', ink: '#5A2E12' },
           signW: 1.8, signH: 0.55 });
 B.house({ at: [6.4, 7.8, 0], floors: 1, walls: 'stucco', wall: '#9CC7E8', roof: 'hip', roofColor: '#3E464F', steps: 2 });
 B.house({ at: [-9.5, 4, 0], rot: -PI / 2, floors: 2, walls: 'siding', wall: '#B8D8B0', roof: 'gable', ridge: 'y', roofColor: '#7A4A2A' });
