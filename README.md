@@ -6,7 +6,7 @@
 
 **An agent skill for narrated 3D kids' shorts with blocky avatar characters: written, built, previewed and rendered in three.js.**
 
-[![Version](https://img.shields.io/badge/version-1.9.0-2f6fd6?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.10.0-2f6fd6?style=flat-square)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-3fa34d?style=flat-square)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-1c2a4a?style=flat-square)](#install)
 [![three.js](https://img.shields.io/badge/three.js-r187-000000?style=flat-square)](https://threejs.org)
@@ -14,7 +14,7 @@
 Vertical 9:16 Shorts, 30-90 seconds. You send a theme, approve a synopsis, record the voice-over, and get an HTML
 preview you can scrub before a single MP4 frame is rendered.
 
-<img src="docs/hero.jpg" alt="Frames from films made with the skill" width="100%">
+<img src="docs/hero.jpg" alt="Frames from films and demos made with the skill" width="100%">
 
 </div>
 
@@ -72,10 +72,16 @@ the story at hand, never copied from the example.
 
 ### Characters, designed per story
 
-<img src="docs/characters.jpg" alt="Two casts built from the same parts" width="100%">
+<img src="docs/characters.jpg" alt="The starter lineup from the front and the back" width="100%">
 
-Left: the starter lineup. Right: the cast of a 60-second test film, with extras. Same proportions, different hair,
-faces, outfits and heights, all drawn in code.
+The starter lineup from the front and the back. Same proportions, different hair, faces, outfits and heights, all drawn in code.
+
+### Hair combed lock by lock
+
+<img src="docs/hair.jpg" alt="Eight hairdos from the salon catalogue, and four of them in a storm" width="100%">
+
+`salon.js`, a catalogue of `lib/hair.js`: plump locks like toy clay that overlap, hang and stream in the wind (bottom row).
+Every character gets a hairdo designed from the story.
 
 ### Towns with real roofs
 
@@ -175,9 +181,9 @@ references/
 assets/starter/                the three.js project to copy into a film folder
   player.html · index.html     preview player · scene page for stills and export
   scene.js                     worked example, shot S01
-  town.js · street.js · park.js · grove.js   town-rule demo · buildings catalogue · optional effects · detailed nature
+  town.js · street.js · salon.js · park.js · grove.js   town-rule demo · buildings catalogue · hair catalogue · optional effects · detailed nature
   lineup.js                    cast check
-  lib/                         engine, kit, buildings, sky, cinematic, effects, nature, forest, pbr, creature, avatar, crowd, anim, codetex, captions, player, three.js r187
+  lib/                         engine, kit, buildings, sky, cinematic, effects, nature, forest, pbr, creature, avatar, hair, crowd, anim, codetex, captions, player, three.js r187
 assets/scripts/                word timings, SFX synth, soundtrack mixer, render, encoders, captions
 docs/                          README images
 ```

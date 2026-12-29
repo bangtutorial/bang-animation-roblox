@@ -21,9 +21,9 @@ const DENIM = ['#355C99', '#2C3E66', '#5B5F66', '#6B4E3D', '#1F2937', '#4D7C55']
 export function randomHair(r, color) {
   const pick = (a) => a[Math.floor(r() * a.length)];
   return { color, cap: 0.32 + r() * 0.16, back: pick(['short', 'short', 'neck', 'shoulder', 'long']), sides: pick(['none', 'none', 'short', 'long']),
-           fringe: pick(['none', 'straight', 'side', 'spiky', 'curtain', 'swoop']), top: pick(['flat', 'flat', 'messy', 'spiky', 'curly', 'quiff', 'bun']),
-           tie: pick(['none', 'none', 'none', 'ponytail', 'pigtails', 'braid']), part: r() < 0.5 ? -1 : 1, volume: 0.9 + r() * 0.35,
-           length: 0.8 + r() * 0.45, seed: Math.floor(r() * 1000) };
+           fringe: pick(['none', 'straight', 'side', 'spiky', 'curtain', 'swoop']), top: pick(['flat', 'flat', 'messy', 'spiky', 'curly', 'quiff', 'bun', 'cloud', 'wave']),
+           tie: pick(['none', 'none', 'none', 'none', 'ponytail', 'pigtails', 'braid', 'buns', 'halo', 'fountain']), part: r() < 0.5 ? -1 : 1, volume: 0.9 + r() * 0.35,
+           length: 0.8 + r() * 0.45, seed: Math.floor(r() * 1000), detail: 0.45 };
 }
 // A random set of face options for CT.faceSheet (eyes, brows, lashes, freckles, blush, glasses).
 export function randomFace(r, { adult = false } = {}) {

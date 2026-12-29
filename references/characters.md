@@ -30,7 +30,7 @@ job, mood, era, what the plot needs us to notice), and write it down in the syno
 
 - the hairdo (built from the parts below), its colour;
 - the face (eye shape and size, brows, lashes, freckles, blush, glasses, moustache, wrinkles);
-- skin tone, outfit colours, the chest patch or graphic (or none), accessories built as boxes on `P.neck` / `P.torso`
+- skin tone, outfit colours, the chest patch or graphic (or none), accessories built on `P.neck` / `P.torso`
   (hats, scarves, bags);
 - the height (`scale`).
 
@@ -38,26 +38,41 @@ Rules: no two main characters share a hairdo or a face recipe; the cast should r
 thumbnail size; and **never reuse the worked example's look** (Max: messy brown hair, orange hoodie, bolt patch, the
 default face) for a new character, not even as a starting point. Values in the starter scenes are examples only.
 
-### Hair, built from parts
+### Hair, combed from locks (`lib/hair.js`)
 
-`hair` is an object (or, in old projects, a colour plus `hairStyle: 'messy' | 'short' | 'long' | 'none'`):
+Hair is sculpted from plump, rounded locks that lie over each other, follow the head and end in soft tips. You describe the
+hairdo, the module combs it. `hair` is an object (or, in old projects, a colour plus `hairStyle: 'messy' | 'short' | 'long' | 'none'`):
 
-| key | values | what it adds |
+| key | values | what it does |
 |---|---|---|
-| `color` | any colour | |
-| `cap` | 0 to 0.5 (default 0.42) | thickness over the top of the head; 0 = bald on top |
-| `back` | `none`, `short`, `neck`, `shoulder`, `long` | the back of the head, down to that length |
-| `sides` | `none`, `short`, `long` | locks over the ears (short = sideburns, long = to the chin) |
-| `fringe` | `none`, `straight`, `side`, `spiky`, `curtain`, `swoop` | bangs, a side sweep, spiky clumps, a parted curtain, one big lock |
-| `top` | `flat`, `messy`, `spiky`, `curly`, `quiff`, `mohawk`, `bun` | crown clumps, standing spikes, curls (an afro at `volume` 1.3+), a quiff, a crest, a bun |
-| `tie` | `none`, `ponytail`, `pigtails`, `braid` | |
-| `part` | -1 or 1 | which way a side fringe or swoop goes |
-| `volume`, `length` | about 0.8 to 1.5 | size of curls, spikes and locks; length of back, side locks and ties |
-| `count`, `seed` | numbers | how many spikes, curls or clumps; a different random layout |
+| `color`, `tips` | any colour | roots and lengths; `tips` = the ends fade to a second colour (default: slightly lighter) |
+| `streaks` | `{ color, share }` | some locks in another colour, `share` 0 to 1 |
+| `back` | `short`, `chin`, `neck`, `shoulder`, `long` | how far the back reaches; `chin` = a bell-shaped bob |
+| `sides` | `none`, `short`, `long` | locks over the ears; `long` falls in front of the shoulders |
+| `fringe` | `none`, `straight`, `side`, `spiky`, `curtain`, `swoop` | the forehead; `none` with a flat or quiff top = combed back |
+| `top` | `flat`, `messy`, `spiky`, `curly`, `quiff`, `mohawk`, `bun`, `wave`, `sprout`, `cloud`, `tufts` | the crown: `wave` rolls to one side, `sprout` = little leaves, `cloud` = whipped swirls, `tufts` = bald with a tuft over each ear |
+| `tie` | `none`, `ponytail`, `pigtails`, `braid`, `buns`, `halo`, `fountain` | gathered hair: `buns` = two with loose curls, `halo` = a plait worn like a crown, `fountain` = falls to all sides from the crown; `band` = colour of the hair band |
+| `clip` | `{ color, side, shape }` | a hair clip: `bar`, `dot` or `bow`; a list for several |
+| `ends` | `in`, `out` | tips curl towards the neck or away from it |
+| `wind` | `[x, y, z]` | always blown one way (x = the character's left) |
+| `part` | -1 or 1 | which way a parting, side fringe or wave goes |
+| `volume`, `length`, `messy`, `wavy` | about 0.6 to 1.5; 0 to 1; 0 to 1 | how high it stands, how long, how untidy, how much long hair waves |
+| `plump` | 0 to 1.5 (default 1) | thickness of the locks: 0 slim, 1.5 very chunky |
+| `cap: 0` | | bald on top with a ring of hair (under a hat, for instance) |
+| `seed`, `count` | numbers | a different random layout; how many spikes, curls, swirls or leaves |
+| `style: 'blocks'` | | the older hair of boxes and balls, for a deliberately simple toy look (`?hair=blocks` shows it on everyone) |
 
-A few combinations: grandma = `{ cap: 0.36, back: 'neck', fringe: 'curtain', top: 'bun' }`; grandpa bald with
-side hair = `{ cap: 0, back: 'short', sides: 'short' }`; sporty kid = `{ back: 'short', top: 'spiky', count: 11 }`;
-girl with a ponytail = `{ back: 'neck', fringe: 'side', tie: 'ponytail' }`; curly hair = `{ top: 'curly', volume: 1.1 }`.
+**Design it from the story, not from a list.** Ask what the hair says about this person: a boy who keeps floating away has a sprout
+that points at the sky, a market woman ties hers up, a show-off spends an hour on his wave, grandma has worn the same plait for
+fifty years. Then pick parts, colour and one detail nobody else has. `salon.js` shows eight finished hairdos (`?page=2` for the
+second four): a catalogue of what the parts can do, not a cast to copy.
+
+**Never copy a hairdo.** Not from a reference picture, a game's catalogue, a film or a well-known character, also when the user sends
+the picture: take the idea of the technique at most, and design your own silhouette and colours.
+
+Hair moves by itself: it hangs down when a head tilts and flutters a little. In a storm set `AV.hair.wind = 1` in `setFrame` for
+that shot and back to 0 in the next (`AV.hair.to` = the direction, three.js world: x right, y up). Extras keep still. Hats and
+helmets: use `volume: 0.4` or `cap: 0`, then check one still from the side. Check every hairdo from the front, three-quarter, side and back.
 
 ### Faces
 

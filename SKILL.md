@@ -5,7 +5,7 @@ license: MIT
 metadata:
   author: Bang Tutorial
   author_url: https://youtube.com/bangtutorial
-  version: "1.9.0"
+  version: "1.10.0"
   updated: "2026-12-19"
 ---
 
@@ -61,7 +61,8 @@ connector; never wait on a connector.
 
 1. **Original characters, look and stories only.** No Roblox name, logo, UI, sounds, catalog items or real players'
    avatars in a video. "Roblox-like" means blocky proportions, not their assets. Every premise, twist and line is new:
-   never retell or lightly change someone else's video, and never name another channel or video as the model.
+   never retell or lightly change someone else's video, and never name another channel or video as the model. The same for
+   looks: a reference picture may show a technique, never a design to copy (hairdo, outfit, face, colour combination).
    Names are international (Max, Lily, Sam) unless the story is told in another language.
 2. **One stud = 0.25 m** and the avatar proportions in `lib/avatar.js` are fixed for every character; size differences
    come from `scale` (kids 0.9-0.95, adults 1.1-1.2), never from changing part sizes per character. Everything else is
@@ -115,6 +116,7 @@ assets/starter/            copy this folder into the project as three/
   index.html               the scene page for editing and stills (?f=45, ?scene=s02.js); render.py uses ?export=all
   scene.js                 worked example: Max Phase Through, shot S01 (house cut-away, fall through the floors)
   street.js                catalogue of lib/buildings.js: every roof type, porches, a shop, chimney smoke, props (?snow=1)
+  salon.js                 catalogue of lib/hair.js: eight hairdos turning (?page=2, ?wind=1 = in a storm); not a cast to copy
   park.js                  demo of the optional effects: pond with reflections, grass, flowers, forest, one weathered house,
                            a colour mood per shot (?fx=none = without them)
   grove.js                 demo of the detailed nature: a grown tree on a stone mound, two more species, roots, moss, climbers,
@@ -146,8 +148,9 @@ assets/starter/            copy this folder into the project as three/
   lib/creature.js          sculpted non-human characters from parts: skull, muzzle, nose, hinged jaw (cavity, tongue,
                            teeth/fangs), cheeks, 1-3 eyes in sockets (round/slit, glow) with lids and brow ridges, horns,
                            ears, crest, spikes, tail, claws; real fur (shells) or smooth skin; 8 expressions; face/palm points
-  lib/avatar.js            blocky avatar, hair built from parts (fringe, top, back, sides, ties), expressions, phase glow,
-                           portrait camera
+  lib/avatar.js            blocky avatar, expressions, phase glow, portrait camera
+  lib/hair.js              hair combed from plump locks: back, sides, fringe, top, ties, clips, tips and streaks in colour;
+                           hangs, flutters and streams in the wind
   lib/anim.js              tracks (Blender-like Bezier), actor (loc/rot/pose/walk/phase/expr), camera cuts + whip pans, ripples
   lib/crowd.js             extras: random cheap outfits, idle sway, react('look' | 'jump' | 'cheer'), clearPath()
   lib/codetex.js           code-drawn textures: hoodie, t-shirt, sleeve, jeans+sneakers, face sheet (eyes, brows, lashes, freckles,

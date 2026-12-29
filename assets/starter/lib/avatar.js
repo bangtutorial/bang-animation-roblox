@@ -1,6 +1,7 @@
 // avatar.js: blocky avatar (2x2x1-stud torso, 1x2x1 legs, slim arms, small rounded head with a face sticker),
 // hair, the 8-expression face sheet and the "phase" (see-through glow) effect.
 import * as THREE from 'three';
+import { hairGeometry, strandTexture, swaying, swingHair, HAIR } from './hair.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { uvBlockGeo, clumpGeo } from './kit.js';
 import { rng } from './codetex.js';
@@ -13,6 +14,7 @@ const C = (hex) => new THREE.Color(hex);
 
 export function createAvatarKit(engine) {
   const { L } = engine;
+  engine.afterFrame((f) => swingHair(f / engine.FPS));
 
   // Phase effect: the Blender node tree "Layer Weight Facing (blend 0.35) -> map 0.18..1 -> mix of transparent and
   // blue emission x2.5", mixed with the normal surface by uPhase (0 = solid, 1 = see-through glowing).
@@ -147,7 +149,15 @@ export function createAvatarKit(engine) {
     long: { cap: 0.42, back: 'shoulder', sides: 'long', fringe: 'straight' },
     none: { cap: 0, back: 'none' },
   };
+  // Sculpted locks (lib/hair.js). style: 'blocks' = the older hair of boxes and balls, for a deliberately simple toy look (?hair=blocks shows it on everyone).
   function buildHair(o, hairM, part, neck, hs, hz, half) {
+    const h = typeof o.hair === 'object' ? { ...o.hair } : { ...(HAIR_PRESET[o.hairStyle] || HAIR_PRESET.short), color: o.hair };
+    if (h.style === 'blocks' || new URLSearchParams(location.search).get('hair') === 'blocks') return buildBlocks(o, hairM, part, neck, hs, hz, half);
+    if (o.hairStyle === 'none' && typeof o.hair !== 'object') return;
+    hairM.vertexColors = true; hairM.color.set('#FFFFFF'); hairM.map = engine.texture(strandTexture(), { repeat: true }); hairM.side = THREE.DoubleSide; hairM.roughness = 0.42; hairM.clearcoat = 0.12; hairM.clearcoatRoughness = 0.4; hairM.specularIntensity = 0.5;
+    const m = part(hairGeometry(h, { hs, hz, half, seed: o.seed }), hairM, [0, 0, 0], neck); m.name = 'hair'; if ((h.detail ?? 1) > 0.7) swaying(m, neck); return m;
+  }
+  function buildBlocks(o, hairM, part, neck, hs, hz, half) {
     const h = typeof o.hair === 'object' ? { ...o.hair } : { ...(HAIR_PRESET[o.hairStyle] || HAIR_PRESET.short) };
     const cap = h.cap ?? 0.42, vol = h.volume ?? 1, len = h.length ?? 1, side = h.part ?? 1;
     const RB = (w, d, hh, r) => new RoundedBoxGeometry(w, d, hh, 3, Math.min(r, w / 2 - 0.001, d / 2 - 0.001, hh / 2 - 0.001));
@@ -254,5 +264,6 @@ export function createAvatarKit(engine) {
     engine.renderNow();
     cam.up.set(0, 1, 0);
   }
-  return { buildAvatar, setExpr, setPhase, portrait, ghostify };
+  // hair.wind = 0..1: set it per shot in setFrame; hair.to = its direction (world)
+  return { buildAvatar, setExpr, setPhase, portrait, ghostify, hair: HAIR };
 }

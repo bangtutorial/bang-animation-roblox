@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.10.0 — 2026-12-29
+
+**Sculpted hair** (`lib/hair.js`, catalogue `salon.js`). Hair was built from boxes and balls; now it is combed from plump, rounded
+locks that overlap, follow the head and end in soft tips. The same `hair` object as before works, so an existing cast gets the new
+hair without changes. New shapes: `wave`, `sprout`, `cloud`, `tufts`, `buns`, `halo`, `fountain`, a `chin`-length bob; new options:
+`tips`, `streaks`, `clip`, `ends`, `wind`, `plump`, `wavy`. `style: 'blocks'` keeps the old look.
+
+**Hair moves.** It hangs down when a head tilts, flutters while people float or run, and streams when `AV.hair.wind` is set for a shot.
+
+Films made with earlier versions carry their own copy of the code and do not change.
+
 ## 1.9.0 — 2026-12-29
 
 **Detailed nature, optional** (`lib/nature.js`, demo `grove.js`). Trees that branch by themselves towards the light, roots that
